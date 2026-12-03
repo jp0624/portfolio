@@ -53,3 +53,5 @@ The three project entries use dated filenames to avoid stale cached thumbnails. 
 ## Theme-specific digital section artwork · 2026-10-22
 
 Hero, About and Contact now each use their own light/dark WebP pair in `public/images/*-digital-{light,dark}.webp`, generated with the built-in image-generation tool and optimized locally. These replace the shared editorial-systems background in those three sections. The TechnicalScene reference artwork and all project screenshots are preserved. See ARTWORK.md for the scene briefs and palettes.
+
+- `public/images/john-outdoor-glasses.webp`: User-selected older-looking version of John’s supplied portrait, with dark rectangular glasses, subtle greying and natural facial lines. Preserves the charcoal suit, outdoor setting and original framing. AI-assisted identity-preserving edit; optimized to 900 × 1125 WebP. Used in the portfolio hero.
