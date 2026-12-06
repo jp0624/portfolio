@@ -886,32 +886,33 @@
     "id": "js-helpers",
     "title": "Dev Helpers",
     "category": "Developer tools",
-    "description": "A searchable code companion with 100 new JavaScript examples, 150 Python examples and 24 preserved original snippets. Includes categories, saved examples, copy and downloads.",
+    "description": "A searchable reference with 2,572 code examples across 10 sections, from SQL queries and Node.js utilities to React components and responsive layouts.",
     "skills": [
       "React",
       "TypeScript",
-      "JavaScript",
-      "Python",
-      "Developer tools"
+      "Vite",
+      "Static page generation",
+      "Responsive UI",
+      "Component previews"
     ],
     "languages": [
       "TypeScript",
       "JavaScript",
+      "CSS",
+      "HTML",
       "Python",
-      "CSS"
+      "SQL"
     ],
-    "live": "https://js-helpers.vercel.app/",
-    "status": "Learning tool",
-    "repo": "https://github.com/jp0624/js-helpers",
+    "live": "https://devhelpers.ca/",
+    "status": "Developer reference",
+    "repo": "",
     "sourceFiles": 157,
-    "reviewedAt": "2026-10-22",
-    "evidence": [
-      "https://github.com/jp0624/js-helpers/tree/main"
-    ],
+    "reviewedAt": "2026-12-06",
+    "evidence": [],
     "image": "screenshots/js-helpers-light-orange-2026-10-22.jpg",
-    "imageNote": "Live website snapshot · Light theme",
+    "imageNote": "Dev Helpers homepage · Copper glass code panel",
     "featured": false,
-    "liveNote": "All 250 new examples executed successfully; original React fragments remain available in the archive.",
+    "liveNote": "Filter examples by topic, try React and UI components in live previews, then copy or download the code. Each snippet has a shareable URL, and bookmarks are saved in your browser.",
     "alternateLive": ""
   },
   {
