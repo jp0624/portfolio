@@ -1,6 +1,6 @@
 /** Only the public production site contributes to John's GA4 property. */
 export const MEASUREMENT_ID='G-QBW5J5TN4J';
-const productionHost='portfolio-johnparker.vercel.app';
+const productionHost='jplabs.ca';
 type AnalyticsWindow=Window & {dataLayer?:unknown[];gtag?:(...args:unknown[])=>void};
 
 export function initializeAnalytics(){
@@ -47,7 +47,7 @@ export function initializeAnalytics(){
    const destination=new URL(link.href);
    analytics.gtag?.('event','project_link_click',{
     ...context,project_title:title,
-    link_type:destination.hostname==='github.com'?'source':link.textContent?.includes('Alternate')?'alternate_live':'live_app',
+    link_type:destination.hostname===productionHost?'project_page':destination.hostname==='github.com'?'source':link.textContent?.includes('Alternate')?'alternate_live':'live_app',
     link_domain:destination.hostname,
    });return;
   }

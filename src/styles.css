@@ -196,3 +196,10 @@ body:has(#contact-dialog[open]) { overflow:hidden; }
   background: #131217;
   transform: none;
 }
+
+.project-page {max-width: 58rem; margin: auto; padding: 2rem clamp(1.2rem,5vw,4rem) 5rem;}
+.project-page nav {margin-bottom: 4rem;}
+.project-page h1 {font-size: clamp(2.5rem,7vw,5rem); line-height: 1.04;}
+.project-page > p {max-width: 65ch; margin: 1.5rem 0; line-height: 1.6;}
+.project-page > img {width: 100%; height: auto; margin-bottom: 2rem;}
+.project-page .card-actions, .project-page .tags {margin-top: 1.5rem; flex-wrap: wrap;}

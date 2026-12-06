@@ -3,7 +3,7 @@ import {initializeAnalytics,MEASUREMENT_ID,createScrollDepthTracker} from '../sr
 
 test('production analytics initializes once and covers buttons, links, modal actions and fixed filters without search text',()=>{
  const production=Object.assign(new EventTarget(),{
-  location:{hostname:'portfolio-johnparker.vercel.app',origin:'https://portfolio-johnparker.vercel.app',pathname:'/',search:'?private=value'},
+  location:{hostname:'jplabs.ca',origin:'https://jplabs.ca',pathname:'/',search:'?private=value'},
   dataLayer:[] as IArguments[],requestAnimationFrame:vi.fn(),scrollY:0,innerHeight:800,
  });
  const listener=vi.spyOn(document,'addEventListener').mockImplementation(()=>{});
@@ -24,10 +24,10 @@ test('production analytics initializes once and covers buttons, links, modal act
   expect(document.getElementById('portfolio-google-tag')).toBeNull();
   vi.stubEnv('PROD',true);production.location.hostname='preview.vercel.app';initializeAnalytics();
   expect(document.getElementById('portfolio-google-tag')).toBeNull();
-  production.location.hostname='portfolio-johnparker.vercel.app';initializeAnalytics();initializeAnalytics();
+  production.location.hostname='jplabs.ca';initializeAnalytics();initializeAnalytics();
   expect(document.querySelectorAll('#portfolio-google-tag')).toHaveLength(1);
   expect((document.getElementById('portfolio-google-tag') as HTMLScriptElement).src).toBe(`https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`);
-  expect(Array.from(production.dataLayer[1])).toEqual(['config',MEASUREMENT_ID,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:'https://portfolio-johnparker.vercel.app/'}]);
+  expect(Array.from(production.dataLayer[1])).toEqual(['config',MEASUREMENT_ID,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:'https://jplabs.ca/'}]);
   const click=listener.mock.calls.find(([name])=>name==='click')![1] as EventListener;
   const change=listener.mock.calls.find(([name])=>name==='change')![1] as EventListener;
   const controls=[...fixture.querySelectorAll('a,button:not(:disabled),select')];
