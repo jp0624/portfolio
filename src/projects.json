@@ -28,7 +28,7 @@
     "evidence": [
       "https://www.showscenes.ca/"
     ],
-    "image": "screenshots/showscenes-spotlight.jpg",
+    "image": "screenshots/showscenes-dec-2026.jpg",
     "detailImage": "screenshots/showscenes-discover.jpg",
     "detailImageAlt": "ShowScenes Discover with movie filters and a grid of popular titles.",
     "imageNote": "Live website snapshot · Avengers: Doomsday in the ShowScenes spotlight",
@@ -102,7 +102,7 @@
       "https://www.evivids.com/contact",
       "https://www.evivids.com/account"
     ],
-    "image": "screenshots/evivids-home.webp",
+    "image": "screenshots/evivids-dec-2026.webp",
     "imageNote": "Live website snapshot · eVivids studio homepage",
     "featured": true,
     "liveNote": "Private source repository.",
