@@ -36,6 +36,7 @@ const home = page({path:'/',title,image:portrait,
 await writeFile('dist/index.html',home);
 await mkdir('dist/projects',{recursive:true});
 const projectDecisions = {
+  'js-helpers': 'I generate a static page for each snippet and article so readers can link directly to an example or guide. The interactive library handles filtering and previews, while accounts and newsletter preferences live under devhelpers.ca.',
   showscenes: 'I built the discovery interface around two distinct kinds of data. Film and cast information comes from TMDB, while each viewer owns their ratings and lists. Keeping these separate lets guests start locally and verified members carry their library across devices.',
   'draft-buzzer': 'I separated player statistics from league scoring rules. One box score can be evaluated under several presets, so managers can compare formats before they create a league and draft their rosters.',
   evivids: 'I lead the studio’s design and engineering work. I kept public service guides and case studies on crawlable pages and put project conversations behind verified accounts. Clients can follow a reply from their inbox back to the same inquiry.'

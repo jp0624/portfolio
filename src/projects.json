@@ -144,14 +144,17 @@
     "id": "js-helpers",
     "title": "Dev Helpers",
     "category": "Developer tools",
-    "description": "A searchable reference with 2,572 code examples across 10 sections, from SQL queries and Node.js utilities to React components and responsive layouts.",
+    "description": "A searchable developer reference with 2,822 code examples across 10 sections, 300 articles, and a newsletter readers can customize by topic.",
     "skills": [
       "React",
       "TypeScript",
       "Vite",
       "Static page generation",
       "Responsive UI",
-      "Component previews"
+      "Component previews",
+      "WebAuthn",
+      "Vercel Blob",
+      "Resend"
     ],
     "languages": [
       "TypeScript",
@@ -167,10 +170,10 @@
     "sourceFiles": 157,
     "reviewedAt": "2026-12-06",
     "evidence": [],
-    "image": "screenshots/js-helpers-light-orange-2026-10-22.jpg",
-    "imageNote": "Live website snapshot · Copper glass code panel",
+    "image": "screenshots/dev-helpers-light-2026-12-06.jpg",
+    "imageNote": "Dev Helpers homepage in light mode with a tilted copper code panel",
     "featured": false,
-    "liveNote": "Filter examples by topic, try React and UI components in live previews, then copy or download the code. Each snippet has a shareable URL, and bookmarks are saved in your browser.",
+    "liveNote": "Filter and bookmark snippets, try React and UI components in live previews, and copy or download code from shareable example pages. Readers can sign in with a passkey or email link and manage their newsletter preferences on Dev Helpers.",
     "alternateLive": ""
   },
   {
