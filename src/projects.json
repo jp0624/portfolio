@@ -141,34 +141,36 @@
     "alternateLive": ""
   },
   {
-    "id": "fulltime-press",
-    "title": "Fulltime Press · Sports Magazine",
-    "category": "Creative web",
-    "description": "An independent sports magazine with 82 stories across six sports. A cinematic featured-story carousel leads into a filterable archive with original sports imagery and a keyboard-accessible article reader.",
+    "id": "js-helpers",
+    "title": "Dev Helpers",
+    "category": "Developer tools",
+    "description": "A searchable reference with 2,572 code examples across 10 sections, from SQL queries and Node.js utilities to React components and responsive layouts.",
     "skills": [
-      "Editorial design",
-      "JavaScript",
-      "Responsive CSS",
-      "Accessible interactions",
-      "AI image generation"
+      "React",
+      "TypeScript",
+      "Vite",
+      "Static page generation",
+      "Responsive UI",
+      "Component previews"
     ],
     "languages": [
+      "TypeScript",
       "JavaScript",
+      "CSS",
       "HTML",
-      "CSS"
+      "Python",
+      "SQL"
     ],
-    "live": "https://fulltime-press.vercel.app/",
-    "status": "Application",
-    "repo": "https://github.com/jp0624/fulltime-press",
-    "sourceFiles": 0,
-    "reviewedAt": "2026-11-25",
-    "evidence": [
-      "https://fulltime-press.vercel.app/"
-    ],
-    "image": "screenshots/fulltime-press-home.webp",
-    "imageNote": "Live website snapshot · Fulltime Press featured-story carousel",
-    "featured": true,
-    "liveNote": "",
+    "live": "https://devhelpers.ca/",
+    "status": "Developer reference",
+    "repo": "",
+    "sourceFiles": 157,
+    "reviewedAt": "2026-12-06",
+    "evidence": [],
+    "image": "screenshots/js-helpers-light-orange-2026-10-22.jpg",
+    "imageNote": "Live website snapshot · Copper glass code panel",
+    "featured": false,
+    "liveNote": "Filter examples by topic, try React and UI components in live previews, then copy or download the code. Each snippet has a shareable URL, and bookmarks are saved in your browser.",
     "alternateLive": ""
   },
   {
@@ -203,33 +205,32 @@
     "alternateLive": ""
   },
   {
-    "id": "notes-dashboard",
-    "title": "Fieldnotes",
-    "category": "Product apps",
-    "description": "A polished notes workspace with API-backed CRUD, optimistic updates and rollback, searchable categories, image uploads and persistent themes.",
+    "id": "fulltime-press",
+    "title": "Fulltime Press · Sports Magazine",
+    "category": "Creative web",
+    "description": "An independent sports magazine with 82 stories across six sports. A cinematic featured-story carousel leads into a filterable archive with original sports imagery and a keyboard-accessible article reader.",
     "skills": [
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "MSW",
-      "Vitest"
+      "Editorial design",
+      "JavaScript",
+      "Responsive CSS",
+      "Accessible interactions",
+      "AI image generation"
     ],
     "languages": [
-      "TypeScript",
-      "HTML",
       "JavaScript",
+      "HTML",
       "CSS"
     ],
-    "live": "https://notes-dashboard-int.vercel.app/",
-    "status": "Assessment",
-    "repo": "https://github.com/jp0624/notes-dashboard",
-    "sourceFiles": 36,
-    "reviewedAt": "2026-10-19",
+    "live": "https://fulltime-press.vercel.app/",
+    "status": "Application",
+    "repo": "https://github.com/jp0624/fulltime-press",
+    "sourceFiles": 0,
+    "reviewedAt": "2026-11-25",
     "evidence": [
-      "https://github.com/jp0624/notes-dashboard/tree/main"
+      "https://fulltime-press.vercel.app/"
     ],
-    "image": "screenshots/notes-dashboard.jpg",
-    "imageNote": "Live website snapshot",
+    "image": "screenshots/fulltime-press-home.webp",
+    "imageNote": "Live website snapshot · Fulltime Press featured-story carousel",
     "featured": true,
     "liveNote": "",
     "alternateLive": ""
@@ -883,36 +884,35 @@
     "alternateLive": ""
   },
   {
-    "id": "js-helpers",
-    "title": "Dev Helpers",
-    "category": "Developer tools",
-    "description": "A searchable reference with 2,572 code examples across 10 sections, from SQL queries and Node.js utilities to React components and responsive layouts.",
+    "id": "notes-dashboard",
+    "title": "Fieldnotes",
+    "category": "Product apps",
+    "description": "A polished notes workspace with API-backed CRUD, optimistic updates and rollback, searchable categories, image uploads and persistent themes.",
     "skills": [
       "React",
       "TypeScript",
-      "Vite",
-      "Static page generation",
-      "Responsive UI",
-      "Component previews"
+      "Tailwind CSS",
+      "MSW",
+      "Vitest"
     ],
     "languages": [
       "TypeScript",
-      "JavaScript",
-      "CSS",
       "HTML",
-      "Python",
-      "SQL"
+      "JavaScript",
+      "CSS"
     ],
-    "live": "https://devhelpers.ca/",
-    "status": "Developer reference",
-    "repo": "",
-    "sourceFiles": 157,
-    "reviewedAt": "2026-12-06",
-    "evidence": [],
-    "image": "screenshots/js-helpers-light-orange-2026-10-22.jpg",
-    "imageNote": "Live website snapshot · Copper glass code panel",
-    "featured": false,
-    "liveNote": "Filter examples by topic, try React and UI components in live previews, then copy or download the code. Each snippet has a shareable URL, and bookmarks are saved in your browser.",
+    "live": "https://notes-dashboard-int.vercel.app/",
+    "status": "Assessment",
+    "repo": "https://github.com/jp0624/notes-dashboard",
+    "sourceFiles": 36,
+    "reviewedAt": "2026-10-19",
+    "evidence": [
+      "https://github.com/jp0624/notes-dashboard/tree/main"
+    ],
+    "image": "screenshots/notes-dashboard.jpg",
+    "imageNote": "Live website snapshot",
+    "featured": true,
+    "liveNote": "",
     "alternateLive": ""
   },
   {
