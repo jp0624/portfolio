@@ -195,11 +195,11 @@
     ],
     "live": "https://jp-realestate.vercel.app/",
     "status": "Proof of concept",
-    "repo": "https://github.com/jp0624/realestate",
+    "repo": "",
     "sourceFiles": 60,
     "reviewedAt": "2026-10-22",
     "evidence": [
-      "https://github.com/jp0624/realestate/tree/main"
+      "https://jp-realestate.vercel.app/"
     ],
     "image": "screenshots/realty-neighbourhood-2026-10-23.jpg",
     "imageNote": "Live website snapshot · Dark/red theme",
