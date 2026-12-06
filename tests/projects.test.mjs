@@ -11,7 +11,11 @@ test('showcases require a live link and a real screenshot',()=>{
  assert.equal(hasLiveSnapshot({live:'',image:'shot.jpg',imageNote:'Live website snapshot'}),false);
  assert.equal(hasLiveSnapshot({live:'https://example.com',image:'cover.svg',imageNote:'Technical project cover'}),false);
  assert.equal(hasLiveSnapshot({live:'https://example.com',image:'',imageNote:'Live website snapshot'}),false);
- assert.equal(projects.filter(hasLiveSnapshot).length,28);
+ assert.equal(projects.filter(hasLiveSnapshot).length,29);
+ const devHelpers = projects.find(project => project.id === 'js-helpers');
+ assert.ok(hasLiveSnapshot(devHelpers));
+ assert.equal(devHelpers.live, 'https://devhelpers.ca/');
+ assert.equal(devHelpers.repo, '');
 });
 
 test("explicit compact placement overrides a live screenshot",()=>{for(const id of ["lessonfactory","dbd"])assert.equal(hasLiveSnapshot(projects.find(p=>p.id===id)),false)});
