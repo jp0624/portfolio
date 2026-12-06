@@ -27,13 +27,12 @@
 
 @media (max-width: 600px) {
   .studio-credit-bar {
-    display: grid;
-    grid-template-columns: max-content;
-    justify-content: center;
-    align-items: center;
-    gap: 0 .75rem;
+    column-gap: .45rem;
+    padding-inline: .4rem;
+    font-size: .7rem;
   }
-  .studio-credit-brand { grid-row: 1; grid-column: 1; }
-  .studio-credit-portfolio { grid-row: 1; grid-column: 2; padding-inline-start: .75rem; }
-  .studio-credit-tagline { grid-row: 2; grid-column: 1 / -1; text-align: center; }
+  .studio-credit-bar .studio-credit-brand,
+  .studio-credit-bar .studio-credit-portfolio { gap: .25rem; }
+  .studio-credit-brand strong { font-size: .85rem; }
+  .studio-credit-portfolio { padding-inline-start: .45rem; }
 }
