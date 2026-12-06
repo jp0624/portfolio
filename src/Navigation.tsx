@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {Menu, X, ArrowUpRight, Moon, Sun} from 'lucide-react';
 
-const sections=[['work','Work'],['about','About'],['experience','Experience'],['skills','Skills'],['design','Design'],['archive','Archive'],['contact','Contact']];
+const sections=[['work','Work'],['about','About'],['experience','Experience'],['skills','Skills'],['archive','Archive'],['contact','Contact']];
 
 export function Navigation({theme,onThemeChange,projectCount}:{theme:string,onThemeChange:()=>void,projectCount:number}){
  const [open,setOpen]=useState(false);
