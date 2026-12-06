@@ -70,15 +70,17 @@
     "id": "evivids",
     "title": "eVivids Studio",
     "category": "Creative web",
-    "description": "The Toronto studio pairs nine service guides with live projects, from brand identity to browser games. A client gallery and design archive sit alongside the studio’s delivery process. Visitors can send a project brief and choose a reply by phone or email.",
+    "description": "I lead design and engineering for eVivids, a Toronto studio site that connects service guides, case studies and technical articles with a searchable project portfolio. Clients can submit a project brief, follow and reply to private inquiry threads, and manage newsletter preferences from their accounts. I built the site with Next.js, Firebase and Resend, with service-specific metadata, structured data and sitemap coverage for the public pages.",
     "skills": [
       "Next.js App Router",
       "React",
       "Tailwind CSS",
-      "Responsive navigation",
+      "Firebase Auth",
+      "Cloud Firestore",
+      "Resend",
+      "Site search",
       "Technical SEO & structured data",
       "GA4 event tracking",
-      "Resend",
       "Vercel BotID"
     ],
     "languages": [
@@ -90,12 +92,15 @@
     "status": "Studio website",
     "repo": "",
     "sourceFiles": 0,
-    "reviewedAt": "2026-11-26",
+    "reviewedAt": "2026-12-06",
     "evidence": [
       "https://www.evivids.com/",
-      "https://www.evivids.com/services",
-      "https://www.evivids.com/studio#clients",
-      "https://www.evivids.com/contact"
+      "https://www.evivids.com/services/web-mobile",
+      "https://www.evivids.com/work/showscenes",
+      "https://www.evivids.com/articles",
+      "https://www.evivids.com/search",
+      "https://www.evivids.com/contact",
+      "https://www.evivids.com/account"
     ],
     "image": "screenshots/evivids-home.webp",
     "imageNote": "Live website snapshot · eVivids studio homepage",
