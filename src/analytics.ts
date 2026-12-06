@@ -28,7 +28,7 @@ export function initializeAnalytics(){
   const area=control.closest('dialog')?.id==='mobile-navigation'?'mobile_menu'
    :control.closest('.detail')?'project_details'
    :control.closest('header')?'header'
-   :control.closest('footer')?'footer'
+   :control.closest('footer,.studio-credit-bar')?'footer'
    :control.closest('.new-hero')?'hero'
    :control.closest('section[id]')?.id||'page';
   const label=(control.getAttribute('aria-label')||control.textContent||'').replace(/\s+/g,' ').trim().slice(0,100);
