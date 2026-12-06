@@ -28,10 +28,10 @@
     "evidence": [
       "https://www.showscenes.ca/"
     ],
-    "image": "screenshots/showscenes-dec-2026.jpg",
+    "image": "screenshots/showscenes-doomsday.webp",
     "detailImage": "screenshots/showscenes-discover.jpg",
     "detailImageAlt": "ShowScenes Discover with movie filters and a grid of popular titles.",
-    "imageNote": "Live website snapshot · Avengers: Doomsday in the ShowScenes spotlight",
+    "imageNote": "Live website snapshot · Avengers: Doomsday film page",
     "featured": true,
     "liveNote": "Private source repository.",
     "alternateLive": ""
