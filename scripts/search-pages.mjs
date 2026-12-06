@@ -35,6 +35,11 @@ const home = page({path:'/',title,image:portrait,
   body:'<div id="root">'+renderPortfolio()+'</div><noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>'});
 await writeFile('dist/index.html',home);
 await mkdir('dist/projects',{recursive:true});
+const projectDecisions = {
+  showscenes: 'I built the discovery interface around two distinct kinds of data. Film and cast information comes from TMDB, while each viewer owns their ratings and lists. Keeping these separate lets guests start locally and verified members carry their library across devices.',
+  'draft-buzzer': 'I separated player statistics from league scoring rules. One box score can be evaluated under several presets, so managers can compare formats before they create a league and draft their rosters.',
+  evivids: 'I lead the studio’s design and engineering work. I kept public service guides and case studies on crawlable pages and put project conversations behind verified accounts. Clients can follow a reply from their inbox back to the same inquiry.'
+};
 const paths = ['/'];
 for (const project of projects) {
   const {id,title,category,description,image,skills,languages} = project;
@@ -45,6 +50,7 @@ for (const project of projects) {
     .filter(([url])=>url).map(([url,label])=>'<a class="text-link" href="'+escape(url)+'">'+label+' ↗</a>').join(' ');
   const body = '<main class="project-page" data-content-name="'+escape(title)+'"><nav><a class="text-link" href="/#work">← John Parker’s portfolio</a></nav><p class="eyebrow">'+escape(category)+'</p><h1>'+escape(title)+'</h1><p>'+escape(description)+'</p>'
     +(image?'<img src="/'+escape(image)+'" alt="'+escape(project.imageNote || title)+'">':'')
+    +(projectDecisions[id]?'<h2>My role and a design decision</h2><p>'+escape(projectDecisions[id])+'</p>':'')
     +'<h2>Technologies and skills</h2><div class="tags">'+[...new Set([...skills,...languages])].map(t=>'<span>'+escape(t)+'</span>').join('')+'</div>'
     +'<div class="card-actions">'+links+'</div></main>';
   await writeFile('dist'+path+'.html',page({path,title:title+' | John Parker',description,image:image||portrait,body,
