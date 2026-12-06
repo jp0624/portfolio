@@ -187,3 +187,12 @@ body:has(#contact-dialog[open]) { overflow:hidden; }
 @media (max-width: 767px) {
   .hero-layout > .hero-connect { margin-top: 0; }
 }
+
+/* Keep the complete Spotlight capture visible in the ShowScenes card. */
+.card[data-content-name="ShowScenes"] .project-image img,
+.card[data-content-name^="ShowScenes ·"] .project-image img {
+  object-fit: contain;
+  object-position: top center;
+  background: #131217;
+  transform: none;
+}
