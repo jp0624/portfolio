@@ -142,6 +142,7 @@
   },
   {
     "id": "js-helpers",
+    "presentation": "snapshot",
     "title": "Dev Helpers",
     "category": "Developer tools",
     "description": "A searchable developer reference with 2,822 code examples across 10 sections, more than 300 articles, and a newsletter readers can customize by topic.",
@@ -170,7 +171,7 @@
     "sourceFiles": 157,
     "reviewedAt": "2026-12-06",
     "evidence": [],
-    "image": "screenshots/dev-helpers-light-2026-12-06.jpg",
+    "image": "screenshots/dev-helpers-light-home.jpg",
     "imageNote": "Dev Helpers homepage in light mode with a tilted copper code panel",
     "featured": false,
     "liveNote": "Filter and bookmark snippets, try React and UI components in live previews, and copy or download code from shareable example pages. Readers can sign in with a passkey or email link and manage their newsletter preferences on Dev Helpers.",
