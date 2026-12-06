@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {Menu, X, ArrowUpRight, Moon, Sun} from 'lucide-react';
 
-const sections=[['work','Work'],['about','About'],['experience','Experience'],['skills','Skills'],['design','Design'],['contact','Contact']];
+const sections=[['work','Work'],['about','About'],['experience','Experience'],['skills','Skills'],['design','Design'],['archive','Archive'],['contact','Contact']];
 
 export function Navigation({theme,onThemeChange,projectCount}:{theme:string,onThemeChange:()=>void,projectCount:number}){
  const [open,setOpen]=useState(false);
@@ -15,7 +15,7 @@ export function Navigation({theme,onThemeChange,projectCount}:{theme:string,onTh
   const desktop=window.matchMedia('(min-width: 901px)');
   const resize=()=>{if(desktop.matches)setOpen(false)};
   desktop.addEventListener('change',resize);
-  return()=>{panel?.close();document.body.style.overflow=overflow;desktop.removeEventListener('change',resize);toggle.current?.focus()};
+  return()=>{panel?.close();document.body.style.overflow=overflow;desktop.removeEventListener('change',resize);toggle.current?.focus({preventScroll:true})};
  },[open]);
  return <header className="header site-header"><div className="header-inner">
   <a className="wordmark" href="#">john parker<span>®</span></a>

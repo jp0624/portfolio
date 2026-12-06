@@ -8,7 +8,7 @@ export function ArchiveGallery(){
  const [expanded,setExpanded]=useState(true);
  const filtered=archive.filter(item=>category==='All archive work'||item.category===category);
  const shown=expanded?filtered:filtered.slice(0,6);
- return <section className="archive-gallery" aria-labelledby="design-archive-title">
+ return <section id="archive" className="archive-gallery" aria-labelledby="design-archive-title">
   <div className="archive-heading"><div><p className="eyebrow">FROM THE 2014 ARCHIVE</p><h3 id="design-archive-title">Earlier work. Original perspective.</h3></div><p>Websites, campaigns, identities and print.<br/>Original portfolio pages, preserved as presented.</p></div>
   <div className="tabs" role="group" aria-label="Archive categories">{categories.map(c=><button key={c} aria-pressed={category===c} className={category===c?'active':''} onClick={()=>{setCategory(c);setExpanded(true)}}>{c}<span>{c==='All archive work'?archive.length:archive.filter(item=>item.category===c).length}</span></button>)}</div>
   <p className="archive-count" aria-live="polite">Showing {shown.length} of {filtered.length} archive pages · Opens the original PDF</p>
