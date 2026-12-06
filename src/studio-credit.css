@@ -1,0 +1,26 @@
+.studio-credit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem 1rem;
+  padding: .65rem 1rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  font: inherit;
+  font-size: .78rem;
+  line-height: 1.4;
+}
+.studio-credit-bar .studio-credit-brand,
+.studio-credit-bar .studio-credit-portfolio {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 30px;
+  color: inherit;
+  text-decoration: none;
+}
+.studio-credit-brand strong { font-size: .93rem; letter-spacing: -.035em; }
+.studio-credit-tagline { opacity: .82; }
+.studio-credit-portfolio { padding-inline-start: 1rem; border-inline-start: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+.studio-credit-bar a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.studio-credit-bar a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
