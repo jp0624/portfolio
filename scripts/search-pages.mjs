@@ -41,6 +41,8 @@ const projectDecisions = {
   'draft-buzzer': 'I separated player statistics from league scoring rules. One box score can be evaluated under several presets, so managers can compare formats before they create a league and draft their rosters.',
   evivids: 'I lead the studio’s design and engineering work. I kept public service guides and case studies on crawlable pages and put project conversations behind verified accounts. Clients can follow a reply from their inbox back to the same inquiry.'
 };
+const consultingProjects = new Set(['draft-buzzer', 'showscenes', 'js-helpers']);
+const auditUrl = 'https://www.evivids.com/contact?utm_source=jplabs&utm_medium=referral&utm_campaign=website_audit#website-audit';
 const paths = ['/'];
 for (const project of projects) {
   const {id,title,category,description,image,skills,languages} = project;
@@ -53,7 +55,9 @@ for (const project of projects) {
     +(image?'<img src="/'+escape(image)+'" alt="'+escape(project.imageNote || title)+'">':'')
     +(projectDecisions[id]?'<h2>My role and a design decision</h2><p>'+escape(projectDecisions[id])+'</p>':'')
     +'<h2>Technologies and skills</h2><div class="tags">'+[...new Set([...skills,...languages])].map(t=>'<span>'+escape(t)+'</span>').join('')+'</div>'
-    +'<div class="card-actions">'+links+'</div></main>';
+    +'<div class="card-actions">'+links+'</div>'
+    +(consultingProjects.has(id) ? '<h2>Need a technical review of your own site?</h2><p>I work with eVivids clients on performance, accessibility and launch readiness.</p><a class="text-link" href="'+escape(auditUrl)+'">See the eVivids website audit ↗</a>' : '')
+    +'</main>';
   await writeFile('dist'+path+'.html',page({path,title:title+' | John Parker',description,image:image||portrait,body,
     schema:{'@type':'CreativeWork',name:title,description,url:origin+path,author:person,keywords:skills}}));
 }
