@@ -159,8 +159,8 @@ export function useScrollScene() {
 
     function move(event: PointerEvent) {
       if (reduced.matches || !finePointer.matches || event.pointerType === 'touch') return;
-      pointerX = clamp(event.clientX / window.innerWidth * 2 - 1);
-      pointerY = clamp(event.clientY / window.innerHeight * 2 - 1);
+      pointerX = clamp(event.clientX / window.innerWidth * 2 - 1) * .4;
+      pointerY = clamp(event.clientY / window.innerHeight * 2 - 1) * .4;
       const target = event.target instanceof Element ? event.target.closest<HTMLElement>(tiltSelector) : null;
       if (target !== tilt) {
         resetTilt();
@@ -170,10 +170,10 @@ export function useScrollScene() {
         const bounds = tilt.getBoundingClientRect();
         const dx = clamp((event.clientX - bounds.left) / bounds.width * 2 - 1);
         const dy = clamp((event.clientY - bounds.top) / bounds.height * 2 - 1);
-        tilt.style.setProperty('--tilt-x', `${-dy * 8}deg`);
-        tilt.style.setProperty('--tilt-y', `${dx * 9}deg`);
-        tilt.style.setProperty('--glint-x', `${(dx + 1) * 50}%`);
-        tilt.style.setProperty('--glint-y', `${(dy + 1) * 50}%`);
+        tilt.style.setProperty('--tilt-x', `${-dy * 3}deg`);
+        tilt.style.setProperty('--tilt-y', `${dx * 3}deg`);
+        tilt.style.setProperty('--glint-x', `${50 + dx * 18}%`);
+        tilt.style.setProperty('--glint-y', `${50 + dy * 18}%`);
       }
       schedule();
     }

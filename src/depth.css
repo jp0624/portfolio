@@ -137,7 +137,7 @@ main, footer { position: relative; z-index: 1; }
   inset: 0;
   content: '';
   pointer-events: none;
-  background: radial-gradient(ellipse at var(--glint-x, 50%) var(--glint-y, 50%), #b4d6ff58, transparent 67%);
+  background: radial-gradient(ellipse at var(--glint-x, 50%) var(--glint-y, 50%), #b4d6ff36, transparent 67%);
   opacity: 0;
   transition: opacity 280ms;
 }
