@@ -178,34 +178,32 @@
     "alternateLive": ""
   },
   {
-    "id": "site-launch-inspector",
-    "title": "Site Launch Inspector",
-    "category": "Developer tools",
-    "description": "Compare up to five matching paths on staging and production before a website release. The inspector shows HTTP status, redirect chains, indexing directives, canonical URLs, page metadata and recognizable analytics markers side by side, with a downloadable JSON report.",
+    "id": "fulltime-press",
+    "title": "Fulltime Magazine · Sports Magazine",
+    "category": "Creative web",
+    "description": "An independent sports magazine with 82 stories across six sports. A cinematic featured-story carousel leads into a filterable archive with original sports imagery and a keyboard-accessible article reader.",
     "skills": [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Node.js",
-      "HTTP response inspection",
-      "Cheerio"
+      "Editorial design",
+      "JavaScript",
+      "Responsive CSS",
+      "Accessible interactions",
+      "AI image generation"
     ],
     "languages": [
-      "TypeScript",
       "JavaScript",
       "HTML",
       "CSS"
     ],
-    "live": "https://site-launch-inspector.vercel.app/",
+    "live": "https://fulltimemagazine.com/",
     "status": "Application",
-    "repo": "",
+    "repo": "https://github.com/jp0624/fulltime-press",
     "sourceFiles": 0,
-    "reviewedAt": "2026-12-11",
+    "reviewedAt": "2026-11-25",
     "evidence": [
-      "https://site-launch-inspector.vercel.app/"
+      "https://fulltimemagazine.com/"
     ],
-    "image": "screenshots/site-launch-inspector.webp",
-    "imageNote": "Live website snapshot · Release comparison workspace",
+    "image": "screenshots/fulltime-magazine-home.webp",
+    "imageNote": "Live website snapshot · Fulltime Magazine featured-story carousel",
     "featured": true,
     "liveNote": "",
     "alternateLive": ""
@@ -241,32 +239,34 @@
     "alternateLive": ""
   },
   {
-    "id": "fulltime-press",
-    "title": "Fulltime Magazine · Sports Magazine",
-    "category": "Creative web",
-    "description": "An independent sports magazine with 82 stories across six sports. A cinematic featured-story carousel leads into a filterable archive with original sports imagery and a keyboard-accessible article reader.",
+    "id": "site-launch-inspector",
+    "title": "Site Launch Inspector",
+    "category": "Developer tools",
+    "description": "Compare up to five matching paths on staging and production before a website release. The inspector shows HTTP status, redirect chains, indexing directives, canonical URLs, page metadata and recognizable analytics markers side by side, with a downloadable JSON report.",
     "skills": [
-      "Editorial design",
-      "JavaScript",
-      "Responsive CSS",
-      "Accessible interactions",
-      "AI image generation"
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "HTTP response inspection",
+      "Cheerio"
     ],
     "languages": [
+      "TypeScript",
       "JavaScript",
       "HTML",
       "CSS"
     ],
-    "live": "https://fulltimemagazine.com/",
+    "live": "https://site-launch-inspector.vercel.app/",
     "status": "Application",
-    "repo": "https://github.com/jp0624/fulltime-press",
+    "repo": "",
     "sourceFiles": 0,
-    "reviewedAt": "2026-11-25",
+    "reviewedAt": "2026-12-11",
     "evidence": [
-      "https://fulltimemagazine.com/"
+      "https://site-launch-inspector.vercel.app/"
     ],
-    "image": "screenshots/fulltime-magazine-home.webp",
-    "imageNote": "Live website snapshot · Fulltime Magazine featured-story carousel",
+    "image": "screenshots/site-launch-inspector.webp",
+    "imageNote": "Live website snapshot · Release comparison workspace",
     "featured": true,
     "liveNote": "",
     "alternateLive": ""
