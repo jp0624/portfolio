@@ -1,19 +1,38 @@
+/* eVivids cobalt light against JP Labs ink and pale mineral surfaces. */
 .new-hero.cinema-hero {
-  --hero-exit: 0;
-  color: #f4f7ff;
-  --green: #f4f7ff;
-  --muted: #b7c6e1;
-  --line: #a2bfff42;
-  --depth-edge: #b5d3ff69;
-  background: radial-gradient(ellipse at 72% 41%, #254e9b55, transparent 63%),
-    linear-gradient(90deg, #07101e 0%, #101c33eb 36%, #14264935 78%);
+  --studio-cobalt: #0020ce;
+  --stone-ink: #080d19;
+  color: #f7f7f4;
+  --green: #f7f7f4;
+  --muted: #c0c8d9;
+  --line: #aab9e14a;
+  --depth-edge: #bccbff66;
+  background: transparent;
 }
 
-[data-theme="dark"] .new-hero.cinema-hero,
-[data-theme="light"] .new-hero.cinema-hero {
-  background-image: radial-gradient(ellipse at 72% 41%, #254e9b55, transparent 63%),
-    linear-gradient(90deg, #07101e 0%, #101c33ed 36%, #14264930 78%);
-  background-color: #101a2c60;
+[data-theme] .new-hero.cinema-hero {
+  background:
+    radial-gradient(ellipse at 88% 39%, #0020ce59 0%, transparent 67%),
+    linear-gradient(100deg, var(--stone-ink) 3%, #10192cef 38%, #141a2a55 78%);
+}
+
+/* The stone image gets its own depth, between the wireframe and portrait. */
+.cinema-hero.section-art::before {
+  inset: -4.5rem -2rem;
+  opacity: .61;
+  background: linear-gradient(110deg, #070e2480, #0020ce1a),
+    url('/images/engineering-sculpture.webp') right 61% / cover no-repeat;
+  filter: saturate(.88) contrast(1.12) brightness(.8);
+  mask-image: radial-gradient(ellipse at 86% 72%, black 0%, #000d 30%, transparent 71%);
+}
+
+.cinema-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, #080d19a6, transparent 38%);
 }
 
 .cinema-hero > .section-inner {
@@ -33,7 +52,7 @@
   text-shadow: 0 22px 60px #020819ad;
 }
 .new-hero.cinema-hero .hero-name .cinema-title-line:last-child {
-  background: linear-gradient(105deg, #e9f2ff 5%, #adc8ff 46%, #6597f7);
+  background: linear-gradient(105deg, #f6f5ef 5%, #d2d9ed 46%, #829cff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -52,7 +71,7 @@
   inset: -22px -18px 9px 20px;
   z-index: -1;
   border: 1px solid #a4c7ff73;
-  background: radial-gradient(ellipse at 82% 12%, #75a4fc6b, transparent 54%);
+  background: radial-gradient(ellipse at 82% 12%, #0020ceba, transparent 68%);
 }
 .cinema-hero .hero-contact-social, .cinema-hero .secondary { background: #13233bc9; color: #f4f7ff; }
 .cinema-scroll {
@@ -70,7 +89,7 @@
 
 .cinema-interlude.technical-scene {
   display: block;
-  background: #060c18;
+  background: #080d19;
   color: #eef4ff;
   overflow: clip;
 }
@@ -91,15 +110,17 @@
   object-fit: cover;
   object-position: 59% 45%;
   z-index: -2;
-  filter: brightness(.72) saturate(1.16);
+  filter: brightness(.86) saturate(.83) contrast(1.08);
 }
 .cinema-screen::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #060c18fa, #060c18da 34%, #060c1826 84%),
-    linear-gradient(0deg, #060c18e0, transparent 24%, transparent 84%, #060c18c9);
+  background:
+    linear-gradient(90deg, #080d19fc 1%, #101827e5 28%, #080d1940 61%, transparent 91%),
+    radial-gradient(ellipse at 85% 26%, #0020ce81, transparent 59%),
+    linear-gradient(0deg, #080d19c9, transparent 29%, transparent 89%, #080d196b);
 }
 .cinema-screen-copy h2, .cinema-heading h2 {
   font-size: clamp(3.4rem, 8.6vw, 8.8rem);
@@ -108,7 +129,7 @@
   font-weight: 560;
   margin: 1.4rem 0 1.7rem;
 }
-.cinema-screen-copy h2 em { color: #b4cbff; font-family: Georgia, serif; font-weight: 400; }
+.cinema-screen-copy h2 em { color: #ccd7ff; font-family: Georgia, serif; font-weight: 400; }
 .cinema-screen-copy > p:last-child { color: #d0d9ed; font-size: clamp(.9rem, 1.5vw, 1.2rem); }
 .cinema-screen-track {
   position: absolute;
@@ -155,6 +176,14 @@
 @media (max-width: 700px) {
   .new-hero.cinema-hero .hero-name { font-size: clamp(4.8rem, 19vw, 8rem); }
   .cinema-hero .portrait-scene { width: 93%; }
+  .cinema-hero.section-art::before {
+    mask-image: radial-gradient(ellipse at 88% 77%, #000c, transparent 66%);
+  }
+  .cinema-screen-art { object-position: 68% 50%; }
+  .cinema-screen::after {
+    background: linear-gradient(90deg, #080d19ed, #101827b8 55%, #0020ce30),
+      linear-gradient(0deg, #080d19b0, transparent 42%);
+  }
   .cinema-hero .cinema-copy { transform: none !important; }
   .cinema-screen-copy h2, .cinema-heading h2 { font-size: clamp(3rem, 12vw, 5.5rem); }
   .cinema-screen { min-height: 68svh; }

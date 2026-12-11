@@ -49,7 +49,7 @@ export function useScrollScene() {
       }
       context.clearRect(0, 0, width, height);
       const dark = root.dataset.theme !== 'light';
-      const hue = 203 + 42 * progress;
+      const hue = 220 + 20 * progress;
       const centerX = width * (.70 + .15 * Math.cos(progress * Math.PI * 2)) + x * 46;
       const centerY = height * .52 + y * 38;
       const size = Math.min(width * .68, height * .83);

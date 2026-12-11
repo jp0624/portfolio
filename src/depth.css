@@ -201,8 +201,8 @@ main, footer { position: relative; z-index: 1; }
   --pointer-depth: .45;
   --scroll-depth: .15;
   background:
-    radial-gradient(ellipse at 76% 36%, #527df833, transparent 45%),
-    radial-gradient(ellipse at 32% 61%, #8c68dc20, transparent 48%);
+    radial-gradient(ellipse at 76% 36%, #0020ce50, transparent 49%),
+    radial-gradient(ellipse at 32% 61%, #b0b9ce20, transparent 49%);
 }
 
 .depth-grid {
@@ -220,7 +220,7 @@ main, footer { position: relative; z-index: 1; }
   --scroll-depth: 1.15;
   background:
     radial-gradient(circle, #91b3ff86 0 1px, transparent 1.8px) 12px 31px / 139px 163px,
-    radial-gradient(circle, #ad9ef73e 0 2px, transparent 2.9px) 54px 17px / 257px 239px;
+    radial-gradient(circle, #d3dcf23e 0 2px, transparent 2.9px) 54px 17px / 257px 239px;
   mask-image: linear-gradient(90deg, transparent 12%, #0006 34%, black 87%);
 }
 
