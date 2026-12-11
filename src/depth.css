@@ -201,8 +201,8 @@ main, footer { position: relative; z-index: 1; }
   --pointer-depth: .45;
   --scroll-depth: .15;
   background:
-    radial-gradient(ellipse at 76% 36%, #0020ce50, transparent 49%),
-    radial-gradient(ellipse at 32% 61%, #b0b9ce20, transparent 49%);
+    radial-gradient(ellipse at 76% 36%, #9b886f3d, transparent 49%),
+    radial-gradient(ellipse at 32% 61%, #a6a19324, transparent 49%);
 }
 
 .depth-grid {

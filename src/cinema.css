@@ -1,29 +1,28 @@
-/* eVivids cobalt light against JP Labs ink and pale mineral surfaces. */
+/* Limestone and graphite with cobalt accents. */
 .new-hero.cinema-hero {
   --studio-cobalt: #0020ce;
-  --stone-ink: #080d19;
+  --stone-ink: #1a1c1d;
   color: #f7f7f4;
   --green: #f7f7f4;
-  --muted: #c0c8d9;
-  --line: #aab9e14a;
-  --depth-edge: #bccbff66;
+  --muted: #ddd7cd;
+  --line: #ddd0bb60;
+  --depth-edge: #d8c9ae80;
   background: transparent;
 }
 
 [data-theme] .new-hero.cinema-hero {
   background:
-    radial-gradient(ellipse at 88% 39%, #0020ce59 0%, transparent 67%),
-    linear-gradient(100deg, var(--stone-ink) 3%, #10192cef 38%, #141a2a55 78%);
+    radial-gradient(ellipse at 88% 36%, #c1a98b82, transparent 62%),
+    linear-gradient(103deg, var(--stone-ink) 3%, #30302eee 41%, #77716a44 82%);
 }
 
 /* The stone image gets its own depth, between the wireframe and portrait. */
 .cinema-hero.section-art::before {
   inset: -4.5rem -2rem;
-  opacity: .61;
-  background: linear-gradient(110deg, #070e2480, #0020ce1a),
-    url('/images/engineering-sculpture.webp') right 61% / cover no-repeat;
-  filter: saturate(.88) contrast(1.12) brightness(.8);
-  mask-image: radial-gradient(ellipse at 86% 72%, black 0%, #000d 30%, transparent 71%);
+  opacity: .91;
+  background: url('/images/engineering-sculpture.webp') right 70% / cover no-repeat;
+  filter: saturate(.74) contrast(1.07);
+  mask-image: linear-gradient(100deg, transparent 30%, #0004 49%, #000e 71%, black);
 }
 
 .cinema-hero::after {
@@ -32,7 +31,8 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(0deg, #080d19a6, transparent 38%);
+  background: linear-gradient(0deg, #211e1bea, transparent 39%),
+    linear-gradient(94deg, #1a1c1d66, transparent 71%);
 }
 
 .cinema-hero > .section-inner {
@@ -52,7 +52,7 @@
   text-shadow: 0 22px 60px #020819ad;
 }
 .new-hero.cinema-hero .hero-name .cinema-title-line:last-child {
-  background: linear-gradient(105deg, #f6f5ef 5%, #d2d9ed 46%, #829cff);
+  background: linear-gradient(105deg, #f9f5ed 5%, #e2d2b9 49%, #b6a48a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -63,23 +63,24 @@
   aspect-ratio: 1.03;
   object-position: center 33%;
   border-radius: 2px;
-  box-shadow: 0 44px 100px -24px #030612, 0 0 48px #769bfc3b;
+  box-shadow: 0 44px 100px -24px #181511, 0 0 48px #c4b69f36;
   filter: saturate(.77) contrast(1.06);
 }
 .cinema-portrait-aura {
   position: absolute;
   inset: -22px -18px 9px 20px;
   z-index: -1;
-  border: 1px solid #a4c7ff73;
-  background: radial-gradient(ellipse at 82% 12%, #0020ceba, transparent 68%);
+  border: 1px solid #e4d9c591;
+  box-shadow: inset 0 3px 0 var(--studio-cobalt);
+  background: linear-gradient(145deg, #e7dcc499, #70695e64 48%, #302e2a90);
 }
-.cinema-hero .hero-contact-social, .cinema-hero .secondary { background: #13233bc9; color: #f4f7ff; }
+.cinema-hero .hero-contact-social, .cinema-hero .secondary { background: #282725e8; color: #f7f4ee; }
 .cinema-scroll {
   display: inline-flex;
   align-items: center;
   gap: 9px;
   align-self: start;
-  color: #d5e4ff;
+  color: #f1e5d1;
   margin-bottom: 20px;
   font-size: .82rem;
 }
@@ -89,7 +90,7 @@
 
 .cinema-interlude.technical-scene {
   display: block;
-  background: #080d19;
+  background: #242321;
   color: #eef4ff;
   overflow: clip;
 }
@@ -110,7 +111,7 @@
   object-fit: cover;
   object-position: 59% 45%;
   z-index: -2;
-  filter: brightness(.86) saturate(.83) contrast(1.08);
+  filter: brightness(.97) saturate(.82) contrast(1.04);
 }
 .cinema-screen::after {
   content: '';
@@ -118,9 +119,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, #080d19fc 1%, #101827e5 28%, #080d1940 61%, transparent 91%),
-    radial-gradient(ellipse at 85% 26%, #0020ce81, transparent 59%),
-    linear-gradient(0deg, #080d19c9, transparent 29%, transparent 89%, #080d196b);
+    linear-gradient(90deg, #252422fa 1%, #2b2925e3 28%, #302d2630 64%, transparent 91%),
+    linear-gradient(0deg, #26231ee3, transparent 25%, transparent 90%, #26231e4d);
 }
 .cinema-screen-copy h2, .cinema-heading h2 {
   font-size: clamp(3.4rem, 8.6vw, 8.8rem);
@@ -129,19 +129,35 @@
   font-weight: 560;
   margin: 1.4rem 0 1.7rem;
 }
-.cinema-screen-copy h2 em { color: #ccd7ff; font-family: Georgia, serif; font-weight: 400; }
-.cinema-screen-copy > p:last-child { color: #d0d9ed; font-size: clamp(.9rem, 1.5vw, 1.2rem); }
+.cinema-screen-copy h2 em { color: #f0dcc0; font-family: Georgia, serif; font-weight: 400; }
+.cinema-screen-copy > p:last-child { color: #f4eadb; font-size: clamp(.9rem, 1.5vw, 1.2rem); }
 .cinema-screen-track {
   position: absolute;
   bottom: 6%;
   left: 5%;
   width: min(12rem, 38vw);
   height: 1px;
-  background: #b4cbff55;
+  background: #d3c5ac72;
 }
-.cinema-screen-track span { display: block; height: 100%; background: #bdd5ff; width: 100%; transform-origin: left; }
+.cinema-screen-track span { display: block; height: 100%; background: #0020ce; width: 100%; transform-origin: left; }
 .cinema-heading { padding-block: clamp(1.3rem, 6vw, 5rem); border-bottom: 1px solid var(--depth-edge); }
 .cinema-heading h2 { color: var(--depth-ink); }
+
+#work .cinema-heading {
+  --surface-joint: #857c6e25;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--surface-joint) calc(25% - 1px) 25%),
+    linear-gradient(114deg, #c8b99f42, #e8dfce12 67%, transparent);
+  padding-inline: clamp(1rem, 3vw, 3.5rem);
+  border-top: 2px solid #0020ce;
+}
+
+[data-theme="dark"] #work .cinema-heading {
+  --surface-joint: #d3c4aa27;
+  background-color: #262523;
+}
+
+[data-theme="dark"] #work .cinema-heading h2 { color: #eee2d0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .cinema-hero .cinema-title-line { animation: cinema-title-in 1100ms cubic-bezier(.19,1,.22,1) both; }
@@ -177,12 +193,12 @@
   .new-hero.cinema-hero .hero-name { font-size: clamp(4.8rem, 19vw, 8rem); }
   .cinema-hero .portrait-scene { width: 93%; }
   .cinema-hero.section-art::before {
-    mask-image: radial-gradient(ellipse at 88% 77%, #000c, transparent 66%);
+    mask-image: radial-gradient(ellipse at 88% 54%, #000d, transparent 72%);
   }
   .cinema-screen-art { object-position: 68% 50%; }
   .cinema-screen::after {
-    background: linear-gradient(90deg, #080d19ed, #101827b8 55%, #0020ce30),
-      linear-gradient(0deg, #080d19b0, transparent 42%);
+    background: linear-gradient(90deg, #252422ed, #2b2925bd 55%, #26231e3d),
+      linear-gradient(0deg, #26231eb8, transparent 42%);
   }
   .cinema-hero .cinema-copy { transform: none !important; }
   .cinema-screen-copy h2, .cinema-heading h2 { font-size: clamp(3rem, 12vw, 5.5rem); }
