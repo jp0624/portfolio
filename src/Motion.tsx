@@ -8,6 +8,8 @@ export function useScrollScene() {
   useEffect(() => {
     const root = document.documentElement;
     const main = document.querySelector('main');
+    const interlude = main?.querySelector<HTMLElement>('.cinema-interlude');
+    const hero = main?.querySelector<HTMLElement>('.cinema-hero');
     const canvas = document.querySelector<HTMLCanvasElement>('.depth-field');
     if (!main || !canvas || !window.matchMedia) return;
 
@@ -86,6 +88,36 @@ export function useScrollScene() {
         }
       }
       context.stroke();
+
+      // Project intersecting orbital planes and a few points at different depths.
+      const orbitX = width * .76 + x * 75;
+      const orbitY = height * .46 + y * 54;
+      const radius = Math.min(width * .33, height * .52);
+      context.lineWidth = 1.15;
+      for (let ring = 0; ring < 5; ring++) {
+        const slant = phase * .6 + x * .55 + ring * .62;
+        context.beginPath();
+        for (let index = 0; index <= 96; index++) {
+          const angle = index * Math.PI / 48;
+          const near = 1 / (1.18 + Math.sin(angle) * .30);
+          const u = Math.cos(angle) * radius * (1 - ring * .075) * near;
+          const v = Math.sin(angle) * radius * .29 * near;
+          const px = orbitX + u * Math.cos(slant) - v * Math.sin(slant);
+          const py = orbitY + u * Math.sin(slant) + v * Math.cos(slant);
+          if (index === 0) context.moveTo(px, py);
+          else context.lineTo(px, py);
+        }
+        context.strokeStyle = `hsla(${hue + ring * 8}, 90%, ${dark ? 75 : 43}%, ${dark ? .42 : .28})`;
+        context.stroke();
+      }
+
+      for (let index = 0; index < 56; index++) {
+        const depth = (index % 7) / 7;
+        const px = ((index * 173.37) % width + x * 96 * depth + width) % width;
+        const py = ((index * 89.39 - progress * 480 * depth + height * 2 + y * 68 * depth) % height);
+        context.fillStyle = `hsla(${hue + 15}, 85%, ${dark ? 78 : 42}%, ${.22 + .42 * depth})`;
+        context.fillRect(px, py, 1 + depth * 2, 1 + depth * 2);
+      }
     }
 
     function update() {
@@ -107,6 +139,16 @@ export function useScrollScene() {
         return [element, travel * distance * (window.innerWidth < 700 ? .48 : 1)] as const;
       });
       offsets.forEach(([element, offset]) => element.style.setProperty('--parallax-y', `${offset.toFixed(2)}px`));
+      const heroBounds = hero?.getBoundingClientRect();
+      const sceneBounds = interlude?.getBoundingClientRect();
+      if (heroBounds && heroBounds.bottom > 0) {
+        const exit = Math.min(1, Math.max(0, -heroBounds.top / heroBounds.height));
+        hero!.style.setProperty('--hero-exit', exit.toFixed(3));
+      }
+      if (sceneBounds && sceneBounds.bottom > 0 && sceneBounds.top < viewport) {
+        const travel = (viewport - sceneBounds.top) / (viewport + sceneBounds.height);
+        interlude!.style.setProperty('--scene-travel', travel.toFixed(3));
+      }
       drawField(progress);
       if (Math.abs(pointerX - x) + Math.abs(pointerY - y) > .008) schedule();
     }
