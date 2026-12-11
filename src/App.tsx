@@ -32,7 +32,12 @@ export function App(){
  const archiveGroups=categories.filter(c=>archive.some(p=>p.category===c));
  const clear=()=>{setQuery('');setCategory('All work');setLanguage('All languages')};
  return <><a className="skip" href="#work">Skip to projects</a><div className="scroll-progress" aria-hidden="true"/><Navigation theme={theme} onThemeChange={()=>setTheme(theme==='light'?'dark':'light')} projectCount={projects.length}/>
- <canvas className="depth-field" aria-hidden="true"/><main><Hero onContact={openContact}/><TechnicalScene/>
+ <div className="depth-backdrop" aria-hidden="true">
+   <div className="depth-plane depth-atmosphere"/>
+   <div className="depth-plane depth-grid"/>
+   <canvas className="depth-field"/>
+   <div className="depth-plane depth-dust"/>
+ </div><main><Hero onContact={openContact}/><TechnicalScene/>
  <section id="work" className="work"><div className="section-heading cinema-heading"><div><p className="eyebrow">01 / THE PROJECT INDEX</p><h2>A few ideas.<br/>A lot of making.</h2></div><p>Client work, personal explorations and<br/>technical challenges. Every project has a story.</p></div>
  <div className="filters"><div className="tabs" role="group" aria-label="Project categories">{categories.map(c=><button key={c} aria-pressed={category===c} className={category===c?'active':''} onClick={()=>setCategory(c)}>{c}{c==='All work'&&<span>{projects.length}</span>}</button>)}</div><div className="filter-row"><label className="search"><Search size={18}/><input aria-label="Search projects" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search projects, technologies, skills…"/>{query&&<button aria-label="Clear search" onClick={()=>setQuery('')}><X size={16}/></button>}</label><label className="select"><SlidersHorizontal size={15}/><span className="sr-only">Filter by language</span><select value={language} onChange={e=>setLanguage(e.target.value)}><option>All languages</option>{languages.map(l=><option key={l}>{l}</option>)}</select></label><label className="select"><span className="sr-only">Sort projects</span><select value={sort} onChange={e=>setSort(e.target.value)}><option>Featured</option><option>A–Z</option><option>Category</option></select></label></div></div>
  <div className="results"><span aria-live="polite">{showcase.length} live showcases · {archive.length} more projects{category!=='All work'?` / ${category}`:''}</span><span>OPEN A LIVE APP OR EXPLORE PROJECT DETAILS ↗</span></div>

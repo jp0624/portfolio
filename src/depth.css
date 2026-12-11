@@ -178,3 +178,52 @@ main, footer { position: relative; z-index: 1; }
   .project-image img { transition: none; }
   .project-image:hover img { transform: none; }
 }
+
+.depth-backdrop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.depth-plane {
+  position: absolute;
+  inset: -16rem -2rem;
+  transform: translate3d(
+    calc(var(--camera-x, 0px) * var(--pointer-depth)),
+    calc(var(--camera-y, 0px) * var(--pointer-depth) - var(--background-scroll, 0px) * var(--scroll-depth)),
+    0
+  );
+}
+
+.depth-atmosphere {
+  --pointer-depth: .45;
+  --scroll-depth: .15;
+  background:
+    radial-gradient(ellipse at 76% 36%, #527df833, transparent 45%),
+    radial-gradient(ellipse at 32% 61%, #8c68dc20, transparent 48%);
+}
+
+.depth-grid {
+  --pointer-depth: 1;
+  --scroll-depth: .52;
+  background:
+    linear-gradient(var(--depth-edge) 1px, transparent 1px),
+    linear-gradient(90deg, var(--depth-edge) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: radial-gradient(ellipse at 76% 42%, #0008, transparent 58%);
+}
+
+.depth-dust {
+  --pointer-depth: 1.9;
+  --scroll-depth: 1.15;
+  background:
+    radial-gradient(circle, #91b3ff86 0 1px, transparent 1.8px) 12px 31px / 139px 163px,
+    radial-gradient(circle, #ad9ef73e 0 2px, transparent 2.9px) 54px 17px / 257px 239px;
+  mask-image: linear-gradient(90deg, transparent 12%, #0006 34%, black 87%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-plane { transform: none; }
+}

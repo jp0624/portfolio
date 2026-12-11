@@ -127,6 +127,9 @@ export function useScrollScene() {
       root.style.setProperty('--scroll-progress', String(progress));
       if (reduced.matches) return;
 
+      // Keep the foreground travel bounded on long pages while making it visible in the first scroll.
+      const scrollDepth = Math.asinh(window.scrollY / viewport) * 46;
+      root.style.setProperty('--background-scroll', `${scrollDepth}px`);
       x += (pointerX - x) * .18;
       y += (pointerY - y) * .18;
       root.style.setProperty('--camera-x', `${x * 24}px`);
