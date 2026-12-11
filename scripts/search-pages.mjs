@@ -1,5 +1,5 @@
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
-import {renderPortfolio} from '../node_modules/.portfolio-ssr/prerender.js';
+import {renderPortfolio, renderInspectorIdentity} from '../node_modules/.portfolio-ssr/prerender.js';
 
 const origin = 'https://jplabs.ca';
 const projects = JSON.parse(await readFile('src/projects.json', 'utf8'));
@@ -61,4 +61,14 @@ for (const project of projects) {
   await writeFile('dist'+path+'.html',page({path,title:title+' | John Parker',description,image:image||portrait,body,
     schema:{'@type':'CreativeWork',name:title,description,url:origin+path,author:person,keywords:skills}}));
 }
+const identityPath = '/design/site-launch-inspector';
+const identityTitle = 'Site Launch Inspector | Brand Identity';
+const identityDescription = 'Explore the Site Launch Inspector identity through sketches, rough proofs, a wordmark, a full logo, a social icon, and a studio poster mockup.';
+await mkdir('dist/design', {recursive:true});
+await writeFile('dist'+identityPath+'.html', page({
+  path:identityPath, title:identityTitle, description:identityDescription,
+  image:'screenshots/site-launch-inspector.webp', body:renderInspectorIdentity(),
+  schema:{'@type':'CreativeWork', name:identityTitle, description:identityDescription, author:person, url:origin+identityPath}
+}));
+paths.push(identityPath);
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.map(path=>'  <url><loc>'+origin+path+'</loc></url>').join('\n')+'\n</urlset>\n');
