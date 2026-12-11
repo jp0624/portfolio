@@ -8,7 +8,7 @@ test('shows every live snapshot and groups the remaining projects without images
  const user=userEvent.setup();render(<App/>);
  expect(screen.getByRole('heading',{name:'John Parker.'})).toBeTruthy();
  expect(screen.getByRole('heading',{name:'Corel'})).toBeTruthy();
- expect(document.querySelectorAll('.project-image')).toHaveLength(30);
+ expect(document.querySelectorAll('.project-image')).toHaveLength(31);
  expect(document.querySelectorAll('.card')[4]?.getAttribute('data-content-name')).toBe('Dev Helpers');
  expect(document.querySelectorAll('.compact-card')).toHaveLength(13);
  expect(document.querySelectorAll('.compact-card img')).toHaveLength(0);

@@ -178,6 +178,39 @@
     "alternateLive": ""
   },
   {
+    "id": "site-launch-inspector",
+    "title": "Site Launch Inspector",
+    "category": "Developer tools",
+    "description": "Compare up to five matching paths on staging and production before a website release. The inspector shows HTTP status, redirect chains, indexing directives, canonical URLs, page metadata and recognizable analytics markers side by side, with a downloadable JSON report.",
+    "skills": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "HTTP response inspection",
+      "Cheerio"
+    ],
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "live": "https://site-launch-inspector.vercel.app/",
+    "status": "Application",
+    "repo": "",
+    "sourceFiles": 0,
+    "reviewedAt": "2026-12-11",
+    "evidence": [
+      "https://site-launch-inspector.vercel.app/"
+    ],
+    "image": "screenshots/site-launch-inspector.webp",
+    "imageNote": "Live website snapshot · Release comparison workspace",
+    "featured": true,
+    "liveNote": "",
+    "alternateLive": ""
+  },
+  {
     "id": "realestate",
     "title": "Realty Property Search",
     "category": "Product apps",
