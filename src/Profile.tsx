@@ -10,7 +10,50 @@ export const roles=[
  {company:'One Advertising',role:'Engineering Manager — Interface & Production',dates:'Dec 2010 — May 2014',body:'Managed frontend and interactive production teams, scoped work, prepared estimates and coordinated delivery against client deadlines and budgets.',stack:'Sitecore · SharePoint · WordPress · Drupal · PHP'}
 ];
 const skills=[{title:'Interfaces & experiences',items:['React / React Native','Next.js / Angular / Vue','TypeScript / JavaScript','Tailwind CSS / SCSS','PixiJS / Google Maps API','Accessibility / WCAG']},{title:'Platforms & systems',items:['Node.js / Express / NestJS','Python / Django / PHP','REST APIs / Integrations','MySQL / PostgreSQL / MS SQL','MongoDB / Firebase / DynamoDB','Drupal / AEM / Sitecore']},{title:'Leadership & delivery',items:['Architecture & system design','Technical discovery & estimates','Mentorship & code reviews','Roadmaps & resource planning','AWS / GCP / Azure','Docker / Kubernetes / CI/CD']}];
-export function Hero({onContact}: {onContact: () => void}){return <section data-parallax="120" className="new-hero cinema-hero section-art relative overflow-hidden border-b border-[var(--line)] pt-[calc(3.5rem/3)] md:pt-[calc(5rem/3)]"><div className="section-inner"><div className="flex items-center justify-between gap-4"><p className="eyebrow">SOFTWARE ENGINEERING MANAGER / TECHNICAL LEAD</p><span className="hidden text-xs text-[var(--muted)] sm:block">BASED IN TORONTO, CANADA ↗</span></div><div className="hero-layout grid items-center gap-10 pt-4 pb-12 md:gap-y-0 md:grid-cols-[1.3fr_1fr] md:pt-[calc(5rem/3)] md:pb-20"><div className="cinema-copy relative z-10 md:self-end"><p className="mb-3 text-sm text-[var(--muted)]">Hands-on engineer. Thoughtful leader.</p><h1 className="hero-name" aria-label="John Parker."><span className="cinema-title-line">John </span><br/><span className="cinema-title-line">Parker.</span></h1><p className="mt-7 max-w-xl text-base leading-relaxed text-[var(--muted)] md:text-lg">I build digital products and the teams behind them. <span className="text-[var(--green)]">20+ years connecting engineering, design and business</span> — from an early idea to a production launch.</p><div className="mt-8 flex flex-wrap gap-3"><a className="primary explore-all" href="#work">Explore all projects <ArrowUpRight size={17}/></a><a className="secondary" href="#experience">My experience <ArrowUpRight size={17}/></a></div></div><div className="portrait-scene relative md:col-start-2 md:row-start-1 md:row-span-2" data-parallax="-56"><div className="portrait-outline" aria-hidden="true"/><div className="cinema-portrait-aura" aria-hidden="true"/><img className="portrait-image w-full" src={`${import.meta.env.BASE_URL}images/john-outdoor-glasses.webp`} alt="John Parker wearing glasses and a charcoal suit outdoors — AI-assisted portrait based on his photograph" fetchPriority="high" width="900" height="1125"/><div className="portrait-caption"><span>JOHN PARKER</span><span>ENGINEERING × DESIGN</span></div></div><div className="hero-connect md:col-start-1 md:row-start-2 md:self-start"><p className="eyebrow">LET’S CONNECT</p><div className="hero-connect-links"><button type="button" aria-haspopup="dialog" onClick={onContact} className="hero-contact-email"><Mail size={22} aria-hidden="true"/><span>Get in touch</span><ArrowUpRight size={20} aria-hidden="true"/></button><a href="https://github.com/jp0624/" target="_blank" rel="noreferrer" className="hero-contact-social"><Github size={22} aria-hidden="true"/><span>GitHub</span></a><a href="https://www.linkedin.com/in/jp0624/" target="_blank" rel="noreferrer" className="hero-contact-social"><Linkedin size={22} aria-hidden="true"/><span>LinkedIn</span></a></div></div></div><a className="cinema-scroll" href="#systems"><ArrowDown size={19} aria-hidden="true"/> Scroll to continue</a><div className="cinema-metrics grid grid-cols-3 divide-x divide-[var(--line)] border-t border-[var(--line)] py-7"><div><strong className="text-3xl font-medium md:text-4xl">20+</strong><p className="mb-0 mt-1 text-[10px] text-[var(--muted)]">YEARS OF EXPERIENCE</p></div><div className="px-5"><strong className="text-3xl font-medium md:text-4xl">Full stack</strong><p className="mb-0 mt-1 text-[10px] text-[var(--muted)]">HANDS-ON DELIVERY</p></div><div className="pl-5"><strong className="text-3xl font-medium md:text-4xl">People</strong><p className="mb-0 mt-1 text-[10px] text-[var(--muted)]">AT THE HEART OF THE WORK</p></div></div></div></section>}
+export function Hero({onContact}: {onContact: () => void}) {
+ return (
+  <section data-parallax="120" className="new-hero cinema-hero section-art" aria-labelledby="hero-name">
+   <div className="section-inner">
+    <div className="hero-layout">
+     <div className="cinema-copy">
+      <p className="eyebrow hero-role">Software Engineering Manager / Technical Lead</p>
+      <h1 className="hero-name" id="hero-name" aria-label="John Parker.">
+       <span className="cinema-title-line">John</span>{' '}
+       <span className="cinema-title-line">Parker.</span>
+      </h1>
+      <p className="hero-intro">I build web products and lead the engineering teams behind them. Over 20 years, I’ve worked across design, architecture, and delivery, from the first prototype through production.</p>
+      <div className="hero-actions">
+       <a className="primary explore-all" href="#work">Explore all projects <ArrowUpRight size={17} aria-hidden="true"/></a>
+       <a className="secondary" href="#experience">My experience <ArrowUpRight size={17} aria-hidden="true"/></a>
+      </div>
+     </div>
+     <figure className="portrait-scene" data-parallax="-56">
+      <div className="portrait-outline" aria-hidden="true"/>
+      <div className="cinema-portrait-aura" aria-hidden="true"/>
+      <img className="portrait-image w-full" src={`${import.meta.env.BASE_URL}images/john-outdoor-glasses.webp`}
+       alt="John Parker wearing glasses and a charcoal suit outdoors — AI-assisted portrait based on his photograph"
+       fetchPriority="high" width="900" height="1125"/>
+      <figcaption className="portrait-caption">Based in Toronto, Canada</figcaption>
+     </figure>
+    </div>
+    <div className="hero-utility">
+     <a className="cinema-scroll" href="#systems"><ArrowDown size={19} aria-hidden="true"/> Scroll to continue</a>
+     <div className="hero-connect-links">
+      <button type="button" aria-haspopup="dialog" onClick={onContact} className="hero-contact-email">
+       <Mail size={18} aria-hidden="true"/><span>Get in touch</span>
+      </button>
+      <a href="https://github.com/jp0624/" target="_blank" rel="noreferrer" className="hero-contact-social">
+       <Github size={18} aria-hidden="true"/><span>GitHub</span>
+      </a>
+      <a href="https://www.linkedin.com/in/jp0624/" target="_blank" rel="noreferrer" className="hero-contact-social">
+       <Linkedin size={18} aria-hidden="true"/><span>LinkedIn</span>
+      </a>
+     </div>
+    </div>
+   </div>
+  </section>
+ );
+}
 export function TechnicalScene() {
  return (
   <section id="systems" className="technical-scene cinema-interlude" aria-labelledby="cinema-interlude-title">

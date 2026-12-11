@@ -1,6 +1,6 @@
 import {useEffect, type ReactNode} from 'react';
 
-const revealSelector = '.reveal, .section-heading, .archive-heading, .archive-gallery-card, .compact-card, .capabilities > div, .client-groups > div, #experience article, .about-content > div:first-child, #contact > .section-inner';
+const revealSelector = '.reveal, .work-heading-inner, .section-heading, .archive-heading, .archive-gallery-card, .compact-card, .capabilities > div, .client-groups > div, #experience article, .about-content > div:first-child, #contact > .section-inner';
 const tiltSelector = '.portrait-scene, .project-image, .archive-preview, .design-cover';
 const clamp = (value: number, limit = 1) => Math.max(-limit, Math.min(limit, value));
 
