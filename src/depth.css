@@ -1,0 +1,180 @@
+:root {
+  --depth-ink: #192d59;
+  --depth-edge: #365c9b50;
+  --depth-glow: #c3d7ff80;
+  --depth-paper: #f3f5fa;
+}
+
+[data-theme="dark"] {
+  --depth-ink: #a9c6ff;
+  --depth-edge: #9ebaff50;
+  --depth-glow: #629aff36;
+  --depth-paper: #111928;
+  background: #0b1322;
+}
+
+.depth-field {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main, footer { position: relative; z-index: 1; }
+
+.new-hero.section-art {
+  background-image: radial-gradient(ellipse at 80% 42%, #91b2f735, transparent 63%), linear-gradient(122deg, #eef2fb, #e5eaf665);
+}
+
+[data-theme="dark"] .new-hero.section-art {
+  background-image: radial-gradient(ellipse at 80% 48%, #304f8466, transparent 61%), linear-gradient(122deg, #0d1729, #121c2f28);
+}
+
+.new-hero.section-art::before {
+  inset: -7rem -2rem;
+  background: repeating-linear-gradient(90deg, transparent 0 83px, var(--depth-edge) 84px 85px, transparent 86px 168px);
+  opacity: .32;
+  mask-image: radial-gradient(ellipse at 76% 50%, black, transparent 69%);
+}
+
+.depth-ready .depth-field { display: block; }
+.depth-ready .new-hero.section-art { background-color: transparent; }
+.depth-ready .new-hero.section-art::before,
+.depth-ready .about.section-art::before,
+.depth-ready .contact.section-art::before {
+  transform: translate3d(calc(var(--camera-x, 0px) * .75), clamp(-54px, var(--parallax-y, 0px), 54px), 0);
+}
+
+.depth-ready :is(.about, .contact).section-art::before { inset: -66px -22px; }
+.depth-ready :is(.about, .contact).section-art { background-image: none; }
+.depth-ready .about.section-art::before { background-image: url('/images/about-digital-light.webp'); }
+.depth-ready .contact.section-art::before { background-image: url('/images/contact-digital-light.webp'); }
+[data-theme="dark"].depth-ready .about.section-art::before { background-image: url('/images/about-digital-dark.webp'); }
+[data-theme="dark"].depth-ready .contact.section-art::before { background-image: url('/images/contact-digital-dark.webp'); }
+.depth-ready :is(.about, .contact).section-art::before {
+  opacity: .42;
+  background-size: cover;
+  background-position: center;
+  mask-image: linear-gradient(90deg, transparent 4%, #0004 44%, black 100%);
+}
+
+.new-hero .hero-name {
+  position: relative;
+  font-size: clamp(4.2rem, 10.4vw, 10rem);
+  letter-spacing: -.087em;
+  line-height: .83;
+}
+
+.new-hero .hero-name span {
+  color: var(--depth-ink);
+  text-shadow: 0 11px 36px var(--depth-glow);
+}
+.depth-ready .hero-name span {
+  display: inline-block;
+  transform: translate3d(calc(var(--camera-x, 0px) * -.22), calc(var(--camera-y, 0px) * -.18 + var(--parallax-y, 0px) * -.10), 0);
+}
+
+.portrait-scene { perspective: 1000px; }
+.portrait-scene::before {
+  position: absolute;
+  inset: 9% -5% -4% 8%;
+  z-index: -1;
+  content: '';
+  border: 1px solid var(--depth-edge);
+  border-radius: 3px;
+  background: linear-gradient(135deg, transparent, var(--depth-glow));
+}
+.depth-ready .portrait-scene {
+  transform: perspective(950px) translate3d(calc(var(--camera-x, 0px) * .45), var(--parallax-y, 0px), 0)
+    rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+.depth-ready .portrait-scene::before {
+  transform: translate3d(calc(var(--camera-x, 0px) * -.8), calc(var(--camera-y, 0px) * -.8), 0);
+}
+.portrait-image { box-shadow: 0 30px 65px -20px #050c2570; }
+
+.technical-scene {
+  min-height: clamp(360px, 54vw, 660px);
+  display: grid;
+  align-items: center;
+}
+.technical-scene .section-inner { width: 100%; }
+.technical-scene::after {
+  background: linear-gradient(90deg, #f3f2f0 4%, #f1efeadb 29%, #edeae338 66%, transparent 86%);
+}
+[data-theme="dark"] .technical-scene { color: #eef2fb; background: #091424; }
+[data-theme="dark"] .technical-scene::after {
+  background: linear-gradient(90deg, #0c1627 4%, #0c1627e6 30%, #101a2d28 75%);
+}
+[data-theme="dark"] .technical-art { filter: brightness(.83) saturate(1.12); }
+.depth-ready .technical-art {
+  transform: translate3d(calc(var(--camera-x, 0px) * .55), var(--parallax-y, 0px), 0) scale(1.06);
+}
+
+.reveal { opacity: 1; transform: none; }
+.depth-ready .depth-reveal {
+  transition: opacity 680ms ease, transform 820ms cubic-bezier(.18,.7,.22,1);
+}
+.depth-ready .depth-reveal:not(.is-visible):not(:focus-within) {
+  opacity: .18;
+  transform: perspective(1100px) translate3d(0, 34px, -38px) rotateX(7deg);
+}
+.depth-ready .work .reveal:nth-child(even) { transition-delay: 85ms; }
+.depth-ready .archive-gallery-card:nth-child(even) { transition-delay: 65ms; }
+
+.depth-ready :is(.project-image, .archive-preview, .design-cover) {
+  transform: perspective(850px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition: transform 260ms cubic-bezier(.2,.7,.2,1), box-shadow 400ms;
+}
+.depth-ready :is(.project-image, .archive-preview, .design-cover):hover {
+  box-shadow: 0 20px 50px -24px #10265ca8;
+}
+.depth-ready :is(.project-image, .archive-preview, .design-cover)::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background: radial-gradient(ellipse at var(--glint-x, 50%) var(--glint-y, 50%), #b4d6ff58, transparent 67%);
+  opacity: 0;
+  transition: opacity 280ms;
+}
+.depth-ready :is(.project-image, .archive-preview, .design-cover):hover::after { opacity: 1; }
+
+#experience article {
+  position: relative;
+  padding-inline-start: 1.4rem;
+  border-inline-start: 1px solid var(--depth-edge);
+}
+#experience article::before {
+  position: absolute;
+  top: 2.15rem;
+  left: -.27rem;
+  width: .48rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--depth-ink);
+  box-shadow: 0 0 16px var(--depth-ink);
+  content: '';
+}
+.skills-section {
+  background: linear-gradient(120deg, var(--depth-paper), transparent 160%);
+}
+
+@media (max-width: 700px) {
+  .new-hero .hero-name { font-size: clamp(4.1rem, 15vw, 7rem); }
+  .technical-scene::after,
+  [data-theme="dark"] .technical-scene::after {
+    background: linear-gradient(90deg, var(--depth-paper), color-mix(in srgb, var(--depth-paper) 72%, transparent) 67%, transparent);
+  }
+  .portrait-scene::before { inset: 8% -4% -3% 7%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-field { display: none !important; }
+  .depth-ready .depth-reveal { opacity: 1 !important; transform: none !important; transition: none; }
+  .project-image img { transition: none; }
+  .project-image:hover img { transform: none; }
+}

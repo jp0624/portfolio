@@ -1,11 +1,234 @@
-import {useEffect, useRef, type ReactNode} from 'react';
-/** Scroll effects write only CSS variables once per animation frame; React does not rerender on scroll. */
-export function useScrollScene(){
- useEffect(()=>{const media=window.matchMedia('(prefers-reduced-motion: reduce)');let frame=0;let observer:IntersectionObserver|undefined;
- const update=()=>{frame=0;const viewport=window.innerHeight;document.documentElement.style.setProperty('--scroll-progress',`${window.scrollY/Math.max(1,document.documentElement.scrollHeight-viewport)}`);if(media.matches)return;document.querySelectorAll<HTMLElement>('[data-parallax]').forEach(el=>{const anchor=el.classList.contains('technical-art')?el.parentElement:el;const rect=anchor!.getBoundingClientRect();if(rect.bottom < -200||rect.top>viewport+200)return;const speed=Number(el.dataset.parallax)||.04;const limit=window.innerWidth<768?12:28;el.style.setProperty('--parallax-y',`${Math.max(-limit,Math.min(limit,(viewport/2-rect.top-rect.height/2)*speed))}px`);});};
- const request=()=>{if(!frame)frame=requestAnimationFrame(update)};
- const configure=()=>{observer?.disconnect();window.removeEventListener('scroll',request);window.removeEventListener('resize',request);window.addEventListener('scroll',request,{passive:true});window.addEventListener('resize',request);request();if(media.matches){cancelAnimationFrame(frame);frame=0;update();document.querySelectorAll<HTMLElement>('[data-parallax]').forEach(el=>el.style.setProperty('--parallax-y','0px'));document.querySelectorAll('.reveal').forEach(el=>el.classList.add('is-visible'));return}observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer?.unobserve(entry.target)}})},{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer?.observe(el));request()};configure();media.addEventListener('change',configure);
- return()=>{observer?.disconnect();window.removeEventListener('scroll',request);window.removeEventListener('resize',request);media.removeEventListener('change',configure);cancelAnimationFrame(frame)};
- },[]);
+import {useEffect, type ReactNode} from 'react';
+
+const revealSelector = '.reveal, .section-heading, .archive-heading, .archive-gallery-card, .compact-card, .capabilities > div, .client-groups > div, #experience article, .about-content > div:first-child, #contact > .section-inner';
+const tiltSelector = '.portrait-scene, .project-image, .archive-preview, .design-cover';
+const clamp = (value: number, limit = 1) => Math.max(-limit, Math.min(limit, value));
+
+export function useScrollScene() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const main = document.querySelector('main');
+    const canvas = document.querySelector<HTMLCanvasElement>('.depth-field');
+    if (!main || !canvas || !window.matchMedia) return;
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+    const context = typeof CanvasRenderingContext2D === 'undefined' ? null : canvas.getContext('2d');
+    const visible = new Set<HTMLElement>();
+    const registered = new Set<HTMLElement>();
+    let depthObserver: IntersectionObserver | undefined;
+    let revealObserver: IntersectionObserver | undefined;
+    let frame = 0;
+    let width = 0;
+    let height = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let x = 0;
+    let y = 0;
+    let tilt: HTMLElement | null = null;
+
+    function resetTilt() {
+      tilt?.style.removeProperty('--tilt-x');
+      tilt?.style.removeProperty('--tilt-y');
+      tilt?.style.removeProperty('--glint-x');
+      tilt?.style.removeProperty('--glint-y');
+      tilt = null;
+    }
+
+    function drawField(progress: number) {
+      if (!context || !canvas) return;
+      if (width !== window.innerWidth || height !== window.innerHeight) {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+      context.clearRect(0, 0, width, height);
+      const dark = root.dataset.theme !== 'light';
+      const hue = 203 + 42 * progress;
+      const centerX = width * (.70 + .15 * Math.cos(progress * Math.PI * 2)) + x * 46;
+      const centerY = height * .52 + y * 38;
+      const size = Math.min(width * .68, height * .83);
+      const gradient = context.createLinearGradient(centerX - size, 0, centerX + size, height);
+      gradient.addColorStop(0, `hsla(${hue}, 90%, 60%, 0)`);
+      gradient.addColorStop(.62, `hsla(${hue}, 90%, ${dark ? 74 : 41}%, ${dark ? .34 : .27})`);
+      gradient.addColorStop(1, `hsla(${hue + 30}, 90%, 66%, 0)`);
+      context.strokeStyle = gradient;
+      context.lineWidth = 1;
+
+      // Project a curved grid into screen space. Scroll changes the viewing angle.
+      const phase = progress * Math.PI * 3;
+      const point = (across: number, along: number) => {
+        const angle = along * 2.6 + phase;
+        const depth = 1 / (1.65 + .48 * Math.cos(angle) + across * .17);
+        return [
+          centerX + size * (along * 1.85 + across * .32) * depth,
+          centerY + size * (Math.sin(angle) * .48 + across * .42) * depth,
+        ];
+      };
+
+      context.beginPath();
+      for (let line = 0; line <= 18; line++) {
+        const across = line / 9 - 1;
+        for (let sample = 0; sample <= 36; sample++) {
+          const [px, py] = point(across, sample / 18 - 1);
+          if (sample === 0) context.moveTo(px, py);
+          else context.lineTo(px, py);
+        }
+      }
+      for (let line = 0; line <= 22; line++) {
+        for (let sample = 0; sample <= 16; sample++) {
+          const [px, py] = point(sample / 8 - 1, line / 11 - 1);
+          if (sample === 0) context.moveTo(px, py);
+          else context.lineTo(px, py);
+        }
+      }
+      context.stroke();
+    }
+
+    function update() {
+      frame = 0;
+      const viewport = window.innerHeight;
+      const progress = Math.min(1, window.scrollY / Math.max(1, root.scrollHeight - viewport));
+      root.style.setProperty('--scroll-progress', String(progress));
+      if (reduced.matches) return;
+
+      x += (pointerX - x) * .18;
+      y += (pointerY - y) * .18;
+      root.style.setProperty('--camera-x', `${x * 24}px`);
+      root.style.setProperty('--camera-y', `${y * 18}px`);
+
+      const offsets = [...visible].map(element => {
+        const bounds = (element.classList.contains('technical-art') ? element.parentElement! : element).getBoundingClientRect();
+        const travel = clamp((viewport * .55 - bounds.top - bounds.height / 2) / viewport);
+        const distance = Number(element.dataset.parallax);
+        return [element, travel * distance * (window.innerWidth < 700 ? .48 : 1)] as const;
+      });
+      offsets.forEach(([element, offset]) => element.style.setProperty('--parallax-y', `${offset.toFixed(2)}px`));
+      drawField(progress);
+      if (Math.abs(pointerX - x) + Math.abs(pointerY - y) > .008) schedule();
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    function move(event: PointerEvent) {
+      if (reduced.matches || !finePointer.matches || event.pointerType === 'touch') return;
+      pointerX = clamp(event.clientX / window.innerWidth * 2 - 1);
+      pointerY = clamp(event.clientY / window.innerHeight * 2 - 1);
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(tiltSelector) : null;
+      if (target !== tilt) {
+        resetTilt();
+        tilt = target;
+      }
+      if (tilt) {
+        const bounds = tilt.getBoundingClientRect();
+        const dx = clamp((event.clientX - bounds.left) / bounds.width * 2 - 1);
+        const dy = clamp((event.clientY - bounds.top) / bounds.height * 2 - 1);
+        tilt.style.setProperty('--tilt-x', `${-dy * 8}deg`);
+        tilt.style.setProperty('--tilt-y', `${dx * 9}deg`);
+        tilt.style.setProperty('--glint-x', `${(dx + 1) * 50}%`);
+        tilt.style.setProperty('--glint-y', `${(dy + 1) * 50}%`);
+      }
+      schedule();
+    }
+
+    function leave() {
+      pointerX = pointerY = 0;
+      resetTilt();
+      schedule();
+    }
+
+    function register() {
+      if (!main || !depthObserver || !revealObserver) return;
+      for (const element of registered) {
+        if (main.contains(element)) continue;
+        depthObserver.unobserve(element);
+        revealObserver.unobserve(element);
+        registered.delete(element);
+        visible.delete(element);
+      }
+      main.querySelectorAll<HTMLElement>(`[data-parallax], ${revealSelector}`).forEach(element => {
+        if (registered.has(element)) return;
+        registered.add(element);
+        if (element.hasAttribute('data-parallax')) depthObserver!.observe(element);
+        if (!element.classList.contains('is-visible') && element.matches(revealSelector)) {
+          if (element.getBoundingClientRect().top <= innerHeight) {
+            element.classList.add('is-visible');
+          } else {
+            element.classList.add('depth-reveal');
+            revealObserver!.observe(element);
+          }
+        }
+      });
+    }
+
+    const mutations = new MutationObserver(register);
+    const themeObserver = new MutationObserver(schedule);
+
+    function configure() {
+      mutations.disconnect();
+      depthObserver?.disconnect();
+      revealObserver?.disconnect();
+      registered.clear();
+      visible.clear();
+      resetTilt();
+      root.classList.remove('depth-ready');
+      if (!reduced.matches && typeof IntersectionObserver === 'function') {
+        root.classList.add('depth-ready');
+        depthObserver = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            const element = entry.target as HTMLElement;
+            if (entry.isIntersecting) visible.add(element);
+            else visible.delete(element);
+          }
+          schedule();
+        }, {rootMargin: '120px'});
+        revealObserver = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('is-visible');
+            revealObserver?.unobserve(entry.target);
+          }
+        }, {rootMargin: '0px 0px 6% 0px'});
+        register();
+        mutations.observe(main!, {childList: true, subtree: true});
+      } else {
+        main!.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
+      }
+      schedule();
+    }
+
+    window.addEventListener('scroll', schedule, {passive: true});
+    window.addEventListener('resize', schedule);
+    main.addEventListener('pointermove', move, {passive: true});
+    main.addEventListener('pointerleave', leave);
+    reduced.addEventListener('change', configure);
+    finePointer.addEventListener('change', leave);
+    themeObserver.observe(root, {attributes: true, attributeFilter: ['data-theme']});
+    configure();
+
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      main.removeEventListener('pointermove', move);
+      main.removeEventListener('pointerleave', leave);
+      reduced.removeEventListener('change', configure);
+      finePointer.removeEventListener('change', leave);
+      mutations.disconnect();
+      themeObserver.disconnect();
+      depthObserver?.disconnect();
+      revealObserver?.disconnect();
+      cancelAnimationFrame(frame);
+      resetTilt();
+      root.classList.remove('depth-ready');
+    };
+  }, []);
 }
-export function Reveal({children,className=''}:{children:ReactNode,className?:string}){const el=useRef<HTMLDivElement>(null);useEffect(()=>{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.current?.classList.add('is-visible');return}const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target)}}),{threshold:.06});if(el.current)observer.observe(el.current);return()=>observer.disconnect()},[]);return <div ref={el} className={`reveal ${className}`}>{children}</div>}
+
+export function Reveal({children, className = ''}: {children: ReactNode; className?: string}) {
+  return <div className={`reveal ${className}`}>{children}</div>;
+}
