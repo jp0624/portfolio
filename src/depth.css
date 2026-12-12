@@ -41,9 +41,8 @@ main, footer { position: relative; z-index: 1; }
 }
 
 .depth-ready .depth-field { display: block; }
-.depth-ready .new-hero.section-art { background-color: transparent; }
 .depth-ready .new-hero.section-art::before {
-  transform: translate3d(calc(var(--camera-x, 0px) * .75), clamp(-54px, var(--parallax-y, 0px), 54px), 0);
+  transform: translateY(calc(var(--parallax-y, 0px) * .45));
 }
 
 .new-hero .hero-name {

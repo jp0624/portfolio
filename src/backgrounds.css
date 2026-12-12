@@ -41,7 +41,7 @@ body {
   --line:#a8c4ff55;
   background:
     radial-gradient(ellipse at 84% 30%, #2456eb55, transparent 60%),
-    linear-gradient(104deg, #0b101b 4%, #111c32f5 52%, #162e6858 100%);
+    linear-gradient(104deg, #0b101b 4%, #111c32 52%, #152749 100%);
 }
 
 .cinema-hero.section-art::before {
