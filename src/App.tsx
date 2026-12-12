@@ -12,14 +12,13 @@ import './depth.css';
 import './cinema.css';
 import './backgrounds.css';
 import {Hero, TechnicalScene, Career, Skills} from './Profile';
-import {useScrollScene, Reveal} from './Motion';
+import {Reveal} from './Motion';
 type Project = typeof projects[number];
 const hasProjectCover = (project: Project) => hasLiveSnapshot(project) || Boolean(project.presentation === 'illustrated' && project.live && project.image);
 const categories=['All work',...new Set(projects.map(p=>p.category))];
 const languages=[...new Set(projects.flatMap(p=>p.languages))].sort();
 function External({href,children,className=''}:{href:string,children:React.ReactNode,className?:string}){return <a href={href} target="_blank" rel="noreferrer" className={className}>{children}</a>}
 export function App(){
- useScrollScene();
  const contactDialog = useRef<HTMLDialogElement>(null);
  const openContact = () => contactDialog.current?.showModal();
  const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('jp-theme')||'dark'}catch{return 'dark'}});
@@ -32,13 +31,8 @@ export function App(){
  const archive=filtered.filter(p=>!hasProjectCover(p));
  const archiveGroups=categories.filter(c=>archive.some(p=>p.category===c));
  const clear=()=>{setQuery('');setCategory('All work');setLanguage('All languages')};
- return <><a className="skip" href="#work">Skip to projects</a><div className="scroll-progress" aria-hidden="true"/><Navigation theme={theme} onThemeChange={()=>setTheme(theme==='light'?'dark':'light')} projectCount={projects.length}/>
- <div className="depth-backdrop" aria-hidden="true">
-   <div className="depth-plane depth-atmosphere"/>
-   <div className="depth-plane depth-grid"/>
-   <canvas className="depth-field"/>
-   <div className="depth-plane depth-dust"/>
- </div><main><Hero onContact={openContact}/><TechnicalScene/>
+ return <><a className="skip" href="#work">Skip to projects</a><Navigation theme={theme} onThemeChange={()=>setTheme(theme==='light'?'dark':'light')} projectCount={projects.length}/>
+<main><Hero onContact={openContact}/><TechnicalScene/>
  <section id="work" className="work" aria-labelledby="work-title">
   <header className="cinema-heading">
    <div className="section-inner work-heading-inner">

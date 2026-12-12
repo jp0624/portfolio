@@ -24,17 +24,7 @@ body {
     radial-gradient(circle, var(--body-grid) .8px, transparent 1px) 0 0 / 12px 12px,
     radial-gradient(ellipse at 78% 20%, var(--body-glow), transparent 65%),
     var(--page-base);
-  background-attachment: fixed;
 }
-
-.depth-atmosphere {
-  background:
-    radial-gradient(ellipse at 80% 36%, #3563ef38, transparent 49%),
-    radial-gradient(ellipse at 21% 66%, #627fba3a, transparent 49%);
-}
-
-.depth-grid { background-size:94px 94px; }
-.depth-dust { opacity:.55; }
 
 [data-theme] .new-hero.cinema-hero {
   --muted:#d8e4f7;
@@ -47,6 +37,7 @@ body {
 .cinema-hero.section-art::before {
   background:url('/images/cobalt-glass-hero.webp') right center / cover no-repeat;
   scale: -1 1;
+  will-change: auto;
   filter:none;
   opacity:.91;
   mask-image:linear-gradient(108deg, transparent 32%, #0006 52%, black 77%);
@@ -212,18 +203,12 @@ main > :is(#experience, #design) {
   }
 }
 
-/* Touch screens use the same artwork without desktop compositing layers. */
+/* Disable backdrop blur over the touch layout. */
 @media (hover: none), (pointer: coarse) {
-  body { background-attachment: scroll; }
-  .depth-backdrop { display: none; }
   .header.site-header,
   dialog::backdrop,
   .navigation-drawer::backdrop {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .cinema-hero .cinema-title-line,
-  .cinema-hero .portrait-image,
-  .cinema-hero .cinema-scroll svg { animation: none; }
-  .new-hero.section-art::before { will-change: auto; }
 }

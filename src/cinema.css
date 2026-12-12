@@ -223,35 +223,6 @@ main > #work.work {
 
 .work-content { padding-top: clamp(1.75rem, 3vw, 3rem); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .cinema-hero .cinema-title-line { animation: cinema-title-in 1100ms cubic-bezier(.19,1,.22,1) both; }
-  .cinema-hero .cinema-title-line:last-child { animation-delay: 140ms; }
-  .cinema-hero .portrait-image { animation: cinema-portrait-in 1300ms cubic-bezier(.19,1,.22,1) both; }
-  .cinema-hero .cinema-scroll svg { animation: cinema-scroll-in 1.5s ease-out 400ms both; }
-  .depth-ready .cinema-hero .cinema-copy {
-    transform: translate3d(calc(var(--camera-x, 0px) * -.42), calc(var(--hero-exit) * 95px), 0);
-  }
-  .depth-ready .cinema-hero .portrait-image {
-    scale: calc(1 + var(--hero-exit) * .13);
-  }
-  .depth-ready .cinema-screen-art {
-    transform: translateY(calc((.5 - var(--scene-travel, .5)) * min(84px, 16svh)));
-  }
-  .depth-ready .cinema-screen-copy {
-    transform: translateY(calc((var(--scene-travel, .45) - .45) * -79px));
-  }
-  .depth-ready .cinema-screen-track span { transform: scaleX(var(--scene-travel, .45)); }
-  .depth-ready .depth-reveal:not(.is-visible):not(:focus-within) {
-    opacity: .08;
-    transform: perspective(1000px) translate3d(0, 52px, -74px) rotateX(10deg);
-  }
-}
-
-@media (min-width: 800px) and (prefers-reduced-motion: no-preference) {
-  .depth-ready .cinema-interlude { min-height: 135svh; overflow: visible; }
-  .depth-ready .cinema-screen { position: sticky; top: 0; height: 100svh; }
-}
-
 @media (max-width: 700px) {
   .new-hero.cinema-hero .hero-name { font-size: clamp(3.1rem, 12vw, 5.7rem); }
   .cinema-hero .hero-layout { grid-template-columns: 1fr; }
@@ -268,19 +239,6 @@ main > #work.work {
   .cinema-hero .cinema-copy { transform: none !important; }
   .cinema-screen-copy h2 { font-size: clamp(3rem, 12vw, 5.5rem); }
   .cinema-screen { min-height: 68svh; }
-}
-
-@keyframes cinema-title-in {
-  from { clip-path: inset(100% -8% -8% -8%); translate: 0 .34em; }
-  to { clip-path: inset(-8%); translate: 0; }
-}
-@keyframes cinema-portrait-in {
-  from { clip-path: inset(0 0 100% 0); transform: scale(1.13); filter: saturate(.2) contrast(1.15); }
-  to { clip-path: inset(0); transform: scale(1); }
-}
-@keyframes cinema-scroll-in {
-  from { opacity: 0; translate: 0 -10px; }
-  to { opacity: 1; translate: 0; }
 }
 
 #systems { scroll-margin-top: 4rem; }
