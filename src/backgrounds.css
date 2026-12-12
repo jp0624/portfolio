@@ -211,3 +211,19 @@ main > :is(#experience, #design) {
       linear-gradient(0deg,#101c32a6,transparent 46%);
   }
 }
+
+/* Touch screens use the same artwork without desktop compositing layers. */
+@media (hover: none), (pointer: coarse) {
+  body { background-attachment: scroll; }
+  .depth-backdrop { display: none; }
+  .header.site-header,
+  dialog::backdrop,
+  .navigation-drawer::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .cinema-hero .cinema-title-line,
+  .cinema-hero .portrait-image,
+  .cinema-hero .cinema-scroll svg { animation: none; }
+  .new-hero.section-art::before { will-change: auto; }
+}

@@ -15,7 +15,7 @@ export function useScrollScene() {
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-    const context = typeof CanvasRenderingContext2D === 'undefined' ? null : canvas.getContext('2d');
+    let context: CanvasRenderingContext2D | null | undefined;
     const visible = new Set<HTMLElement>();
     const registered = new Set<HTMLElement>();
     let depthObserver: IntersectionObserver | undefined;
@@ -37,7 +37,9 @@ export function useScrollScene() {
     }
 
     function drawField(progress: number) {
-      if (!context || !canvas) return;
+      if (!canvas) return;
+      if (context === undefined) context = canvas.getContext('2d');
+      if (!context) return;
       if (width !== window.innerWidth || height !== window.innerHeight) {
         width = window.innerWidth;
         height = window.innerHeight;
@@ -124,7 +126,7 @@ export function useScrollScene() {
       const viewport = window.innerHeight;
       const progress = Math.min(1, window.scrollY / Math.max(1, root.scrollHeight - viewport));
       root.style.setProperty('--scroll-progress', String(progress));
-      if (reduced.matches) return;
+      if (reduced.matches || !finePointer.matches) return;
 
       // Keep the foreground travel bounded on long pages while making it visible in the first scroll.
       const scrollDepth = Math.asinh(window.scrollY / viewport) * 46;
@@ -222,7 +224,8 @@ export function useScrollScene() {
       visible.clear();
       resetTilt();
       root.classList.remove('depth-ready');
-      if (!reduced.matches && typeof IntersectionObserver === 'function') {
+      pointerX = pointerY = x = y = 0;
+      if (finePointer.matches && !reduced.matches && typeof IntersectionObserver === 'function') {
         root.classList.add('depth-ready');
         depthObserver = new IntersectionObserver(entries => {
           for (const entry of entries) {
@@ -242,6 +245,10 @@ export function useScrollScene() {
         register();
         mutations.observe(main!, {childList: true, subtree: true});
       } else {
+        if (context) {
+          canvas!.width = canvas!.height = 1;
+          width = height = 0;
+        }
         main!.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
       }
       schedule();
@@ -251,8 +258,8 @@ export function useScrollScene() {
     window.addEventListener('resize', schedule);
     main.addEventListener('pointermove', move, {passive: true});
     main.addEventListener('pointerleave', leave);
-    reduced.addEventListener('change', configure);
-    finePointer.addEventListener('change', leave);
+    reduced.addEventListener?.('change', configure);
+    finePointer.addEventListener?.('change', configure);
     themeObserver.observe(root, {attributes: true, attributeFilter: ['data-theme']});
     configure();
 
@@ -261,8 +268,8 @@ export function useScrollScene() {
       window.removeEventListener('resize', schedule);
       main.removeEventListener('pointermove', move);
       main.removeEventListener('pointerleave', leave);
-      reduced.removeEventListener('change', configure);
-      finePointer.removeEventListener('change', leave);
+      reduced.removeEventListener?.('change', configure);
+      finePointer.removeEventListener?.('change', configure);
       mutations.disconnect();
       themeObserver.disconnect();
       depthObserver?.disconnect();
