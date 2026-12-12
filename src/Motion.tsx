@@ -30,10 +30,9 @@ export function useScrollScene() {
     let tilt: HTMLElement | null = null;
 
     function resetTilt() {
+      tilt?.removeAttribute('data-tilt-active');
       tilt?.style.removeProperty('--tilt-x');
       tilt?.style.removeProperty('--tilt-y');
-      tilt?.style.removeProperty('--glint-x');
-      tilt?.style.removeProperty('--glint-y');
       tilt = null;
     }
 
@@ -168,6 +167,7 @@ export function useScrollScene() {
       if (target !== tilt) {
         resetTilt();
         tilt = target;
+        tilt?.setAttribute('data-tilt-active', '');
       }
       if (tilt) {
         const bounds = tilt.getBoundingClientRect();

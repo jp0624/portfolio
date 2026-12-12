@@ -87,6 +87,27 @@ main, footer { position: relative; z-index: 1; }
   border-radius: 3px;
   background: linear-gradient(135deg, transparent, var(--depth-glow));
 }
+@property --tilt-x {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --tilt-y {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.depth-ready :is(.portrait-scene, .project-image, .archive-preview, .design-cover) {
+  --tilt-duration: 520ms;
+  transition:
+    --tilt-x var(--tilt-duration) cubic-bezier(.2,.65,.3,1),
+    --tilt-y var(--tilt-duration) cubic-bezier(.2,.65,.3,1),
+    box-shadow 400ms ease;
+}
+
+.depth-ready [data-tilt-active] { --tilt-duration: 140ms; }
+
 .depth-ready .portrait-scene {
   transform: perspective(950px) translate3d(calc(var(--camera-x, 0px) * .45), var(--parallax-y, 0px), 0)
     rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
@@ -127,7 +148,6 @@ main, footer { position: relative; z-index: 1; }
 
 .depth-ready :is(.project-image, .archive-preview, .design-cover) {
   transform: perspective(850px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
-  transition: transform 260ms cubic-bezier(.2,.7,.2,1), box-shadow 400ms;
 }
 .depth-ready :is(.project-image, .archive-preview, .design-cover):hover {
   box-shadow: 0 20px 50px -24px #10265ca8;
