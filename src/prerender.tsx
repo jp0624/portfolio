@@ -1,6 +1,8 @@
 import React from 'react';
 import {renderToString} from 'react-dom/server';
 import {App} from './App';
+import {BrandStudyPage} from './BrandStudy';
+import {brandStudies} from './brand-studies';
 import {InspectorIdentity} from './InspectorIdentity';
 
 export function renderPortfolio() {
@@ -9,4 +11,11 @@ export function renderPortfolio() {
 
 export function renderInspectorIdentity() {
   return renderToString(<InspectorIdentity/>);
+}
+
+export function renderBrandStudies() {
+  return brandStudies.map(study => ({
+    id: study.id, name: study.name, image: study.image, description: study.idea,
+    body: renderToString(<BrandStudyPage study={study}/>),
+  }));
 }

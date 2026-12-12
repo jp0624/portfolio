@@ -1,5 +1,5 @@
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
-import {renderPortfolio, renderInspectorIdentity} from '../node_modules/.portfolio-ssr/prerender.js';
+import {renderPortfolio, renderInspectorIdentity, renderBrandStudies} from '../node_modules/.portfolio-ssr/prerender.js';
 
 const origin = 'https://jplabs.ca';
 const projects = JSON.parse(await readFile('src/projects.json', 'utf8'));
@@ -71,4 +71,14 @@ await writeFile('dist'+identityPath+'.html', page({
   schema:{'@type':'CreativeWork', name:identityTitle, description:identityDescription, author:person, url:origin+identityPath}
 }));
 paths.push(identityPath);
+for (const study of renderBrandStudies()) {
+  const path = '/design/'+study.id;
+  if (!/^[a-z0-9-]+$/.test(study.id) || paths.includes(path)) throw Error('Invalid brand study ID: '+study.id);
+  const title = study.name+' | Brand Identity';
+  await writeFile('dist'+path+'.html', page({
+    path, title, description:study.description, image:study.image, body:study.body,
+    schema:{'@type':'CreativeWork',name:title,description:study.description,author:person,url:origin+path}
+  }));
+  paths.push(path);
+}
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.map(path=>'  <url><loc>'+origin+path+'</loc></url>').join('\n')+'\n</urlset>\n');
