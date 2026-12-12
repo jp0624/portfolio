@@ -116,33 +116,20 @@ body {
   --archive-caption: #b9cbe4;
 }
 
-#work { background-color: var(--work-surface); }
-
-#work .cinema-heading {
-  background:
-    linear-gradient(90deg, #101b34 15%, #142447e8 54%, transparent),
-    repeating-linear-gradient(118deg, #a4c4ff21 0 1px, transparent 1px 45px),
-    linear-gradient(110deg, #101b34, #1c3d88 70%, #2856ae);
-  color: #f4f8ff;
-  border-block: 1px solid #668cd8;
-}
+#work { background-color: var(--career-surface); }
 
 #work .work-content {
   max-width: none;
   padding-inline: max(5%, calc((100% - 1296px) / 2));
-  background:
-    var(--section-square-grid),
-    linear-gradient(120deg, var(--work-edge), var(--work-surface) 620px);
 }
 
 .work-heading-inner > p {
-  color: #e2ecff;
-  border-inline-start: 2px solid #87abff;
+  color: var(--green);
+  border-inline-start: 2px solid var(--section-accent);
   padding-inline-start: 1rem;
 }
 
-.work-heading-inner .eyebrow { color: #b5d1ff; }
-
+.work-heading-inner .eyebrow,
 #experience > div:first-child .eyebrow,
 #skills .eyebrow { color: var(--section-accent); }
 
