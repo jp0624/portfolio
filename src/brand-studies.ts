@@ -2,12 +2,11 @@ import projects from './projects.json';
 
 type Direction = [name: string, ink: string, paper: string, accent: string];
 const directions: Record<string, Direction> = {
-  'jp-labs': ['JP Labs','#262421','#e8dfce','#0020ce'],
-  showscenes: ['ShowScenes','#101116','#f1f1f3','#e62e52'],
+  showscenes: ['ShowScenes','#101116','#ffffff','#e50914'],
   'draft-buzzer': ['Draft Buzzer','#172e59','#fff1d9','#e77537'],
   evivids: ['eVivids','#101014','#f1f2f9','#0020ce'],
   'js-helpers': ['Dev Helpers','#241c17','#f7eee5','#a95d33'],
-  'fulltime-press': ['Fulltime Magazine','#10151e','#f3f5ef','#d2ef67'],
+  'fulltime-press': ['Fulltime Magazine','#101213','#f3f2ec','#ddfa54'],
   realestate: ['Realty Property Search','#28211f','#f3eeea','#bc3e3a'],
   sinkingship: ['Sinking Ship Entertainment','#125773','#e7f8fb','#37b9d1'],
   'after-hours-dodgeball': ['After Hours','#20272b','#f4efe9','#e9733a'],
@@ -39,7 +38,6 @@ const directions: Record<string, Direction> = {
   'echo-byte': ['Echo Byte','#202020','#f7f7f7','#2fbcf9'],
   dayt: ['DAYT','#8f1313','#fff2f4','#ff0055'],
   'le-chat-identity': ['Le-Chat · Brand Identity','#502526','#fff','#b03636'],
-  'le-chat-print': ['Le-Chat · In Print','#502526','#fff','#b03636'],
   ventus: ['Ventus · Branding Package','#28332b','#eff2e7','#637b65'],
 };
 
@@ -47,11 +45,9 @@ const archive = [
   {id:'echo-byte', art:'echo-logo.svg', url:'https://www.echobite.ca/'},
   {id:'dayt', art:'dayt-logo.svg', url:'https://www.dayt.ca/'},
   {id:'le-chat-identity', art:'le-chat-logo.png', url:'https://drive.google.com/file/d/1vnr5CjXnGgL2VcGIMthOIR8zaMvgsNRI/view', alternate:'https://drive.google.com/file/d/18-xdUNyqRKLPyyubvA87XE1FYIQOZMme/view'},
-  {id:'le-chat-print', art:'le-chat-card.webp', url:'https://drive.google.com/file/d/1SvQH3d0s3RXSbklOWuvVLa-x1GKJHfVs/view', alternate:'https://drive.google.com/file/d/1_57Gx3oBqYCCNWqgi_bIsAFrtQ6vupbL/view'},
   {id:'ventus', art:'ventus.png', url:'https://www.figma.com/design/35BAYfhbccFO0rv5ah78zg/VENTUS?node-id=102-2'},
 ];
 const publishedMarks: Record<string, {url: string; kind: 'logo' | 'icon'}> = {
-  showscenes: {url:'https://www.showscenes.ca/favicon.png', kind:'icon'},
   sinkingship: {url:'https://sinkingship.vercel.app/img/global/ss-logo-mobile-blue.png', kind:'logo'},
   'draft-buzzer': {url:'https://draftbuzzer.com/icon.svg?icon.1di06bu5fkuzu.svg', kind:'icon'},
   'js-helpers': {url:'https://devhelpers.ca/favicon.svg', kind:'icon'},
@@ -67,7 +63,7 @@ const publishedMarks: Record<string, {url: string; kind: 'logo' | 'icon'}> = {
 };
 const originals = new Map(archive.map(item => [item.id,item]));
 const thirdParty = new Set(['sinkingship','oddsquad','lessonfactory','dbd','pearson','air-call']);
-export const featuredBrandIds = ['jp-labs','evivids','showscenes','draft-buzzer','js-helpers','fulltime-press',...archive.map(item=>item.id)];
+export const featuredBrandIds = ['evivids','showscenes','draft-buzzer','js-helpers','fulltime-press',...archive.map(item=>item.id)];
 
 export const brandStudies = Object.entries(directions).map(([id, [name, ink, paper, accent]]) => {
   const project = projects.find(item=>item.id===id);
@@ -80,8 +76,8 @@ export const brandStudies = Object.entries(directions).map(([id, [name, ink, pap
     original: original?.art ?? (id==='evivids' ? 'evivids-logo.svg' : undefined),
     alternate: original?.alternate,
     publishedMark: publishedMarks[id],
-    archivedMark: id==='le-chat-print' ? 'le-chat-logo.png' :
-      id==='evivids' ? 'evivids-logo.svg' :
+    siteLockup: id==='showscenes' || id==='fulltime-press' ? id : undefined,
+    archivedMark: id==='evivids' ? 'evivids-logo.svg' :
       original?.art && /(?:-logo\.svg|-logo\.png)$/.test(original.art) ? original.art : undefined,
     image: original ? 'design/'+original.art : project?.image ?? 'images/engineering-sculpture.webp',
     type: original || id==='evivids' ? 'Archive extension' : thirdParty.has(id) ? 'Unofficial portfolio study' : 'Identity study',
