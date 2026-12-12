@@ -58,7 +58,7 @@ export function TechnicalScene() {
  return (
   <section id="systems" className="technical-scene cinema-interlude" aria-labelledby="cinema-interlude-title">
    <div className="cinema-screen">
-    <img src={`${import.meta.env.BASE_URL}images/ruby-glass-interlude.webp`} alt=""
+    <img src={`${import.meta.env.BASE_URL}images/cobalt-glass-interlude.webp`} alt=""
       loading="lazy" decoding="async" className="cinema-screen-art" width="1600" height="900"/>
     <div className="cinema-screen-copy section-inner">
      <p className="eyebrow">CLARITY IN THE COMPLEXITY</p>
