@@ -84,19 +84,103 @@ body { background:transparent; }
 .cinema-screen-track { background:#a6c9ff69; }
 .cinema-screen-track span { background:#5484ff; }
 
-#work .cinema-heading {
-  --work-joint:#a0c5ff34;
-  background:
-    repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--work-joint) calc(25% - 1px) 25%),
-    linear-gradient(108deg,#142c69,#214fa9 74%,#173578);
-  border-color:#547bc7;
+/* Flat surfaces give the project imagery and branding room to stand on their own. */
+:root {
+  --work-banner: #dbe4f2;
+  --work-surface: #f7f9fb;
+  --section-accent: #315793;
+  --section-rule: #bac8da;
+  --career-surface: #f2f1ef;
+  --toolkit-surface: #e9eff7;
+  --design-surface: #faf9f6;
+  --archive-surface: #eee9df;
+  --archive-rule: #c4b7a2;
+  --archive-caption: #62594c;
 }
-.work-heading-inner .eyebrow { color:#c9e0ff; }
-.work-heading-inner > p { color:#e5f0ff; }
 
-#work .work-content {
-  background:linear-gradient(100deg,var(--chapter-fade),var(--chapter-edge)),
-    var(--chapter-image) center 28% / cover no-repeat;
+[data-theme="dark"] {
+  --work-banner: #202d43;
+  --work-surface: #141a23;
+  --section-accent: #a8c5f1;
+  --section-rule: #475a73;
+  --career-surface: #1b1c20;
+  --toolkit-surface: #1a2636;
+  --design-surface: #16191d;
+  --archive-surface: #25231f;
+  --archive-rule: #655745;
+  --archive-caption: #c1b6a6;
+}
+
+#work { background-color: var(--work-surface); }
+
+#work .cinema-heading {
+  background-color: var(--work-banner);
+  border-block: 1px solid var(--section-rule);
+}
+
+.work-heading-inner > p {
+  color: var(--green);
+  border-inline-start: 2px solid var(--section-accent);
+  padding-inline-start: 1rem;
+}
+
+.work-heading-inner .eyebrow,
+#experience > div:first-child .eyebrow,
+#skills .eyebrow { color: var(--section-accent); }
+
+#work .results {
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding-block: .8rem;
+  margin-bottom: 1.25rem;
+  border-block: 1px solid var(--line);
+}
+
+#work .results [aria-live] {
+  color: var(--green);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-archive > .archive-heading {
+  border-inline-start: 2px solid var(--section-accent);
+  padding-inline-start: clamp(1rem, 2vw, 1.75rem);
+}
+
+.project-archive .eyebrow { color: var(--section-accent); }
+
+main > :is(#experience, #design) {
+  max-width: none;
+  padding-inline: max(5%, calc((100% - 1296px) / 2));
+}
+
+#experience { background-color: var(--career-surface); }
+
+#skills.skills-section { background: var(--toolkit-surface); }
+
+#skills .toolkit-card {
+  background-color: var(--work-surface);
+  border-block-start: 2px solid var(--section-accent);
+}
+
+#design {
+  background-color: var(--design-surface);
+  border-block-start: 1px solid var(--line);
+}
+
+#design > .section-heading {
+  border-block-end: 1px solid var(--line);
+  padding-block-end: 1.25rem;
+}
+
+#design .archive-gallery {
+  background-color: var(--archive-surface);
+  border-block-start: 2px solid var(--archive-rule);
+  padding: clamp(1rem, 3vw, 2.75rem);
+}
+
+.archive-gallery :is(.eyebrow, .archive-heading > p, .archive-count, .archive-caption) {
+  color: var(--archive-caption);
 }
 
 #about.section-art, #contact.section-art {
@@ -115,16 +199,6 @@ html #about.section-art::before { background-position:right 30%; }
 html #contact.section-art::before { background-position:right 77%; }
 [data-theme="dark"] :is(#about,#contact).section-art::before { opacity:.43; }
 html:not(.depth-ready) :is(#about,#contact).section-art::before { opacity:0; }
-
-#experience, #skills, #design {
-  background:
-    linear-gradient(103deg,var(--chapter-fade) 24%,var(--chapter-edge)),
-    var(--chapter-image) center / cover no-repeat;
-  border-color:var(--chapter-line);
-}
-#experience { background-position:center 26%; }
-#skills { background-position:center 74%; }
-#design { background-position:center 45%; }
 
 @media (max-width:700px) {
   .cinema-hero.section-art::before {

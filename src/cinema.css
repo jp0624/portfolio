@@ -198,15 +198,6 @@ main > #work.work {
   padding: 0 0 clamp(3rem, 6vw, 6rem);
 }
 
-#work .cinema-heading {
-  --work-joint: #bdcdff20;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--work-joint) calc(25% - 1px) 25%),
-    linear-gradient(110deg, #112459, #243d8a 72%, #192d6e);
-  border-block: 1px solid #879fea66;
-  color: #f8f7f4;
-}
-
 .work-heading-inner {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, .75fr);
@@ -223,13 +214,11 @@ main > #work.work {
   margin: .55rem 0 0;
 }
 
-.work-heading-inner .eyebrow { color: #c8d6ff; }
 .work-heading-inner > p {
   max-width: 29rem;
   margin: 0 0 .25rem;
   font-size: clamp(.95rem, 1.4vw, 1.1rem);
   line-height: 1.6;
-  color: #e1e8ff;
 }
 
 .work-content { padding-top: clamp(1.75rem, 3vw, 3rem); }
