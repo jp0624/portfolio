@@ -10,6 +10,7 @@ import {filterProjects, hasLiveSnapshot} from './project-utils.mjs';
 import './styles.css';
 import './depth.css';
 import './cinema.css';
+import './backgrounds.css';
 import {Hero, TechnicalScene, Career, Skills} from './Profile';
 import {useScrollScene, Reveal} from './Motion';
 type Project = typeof projects[number];

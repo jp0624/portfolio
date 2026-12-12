@@ -1,0 +1,138 @@
+/* Ink-blue metal and ruby glass. Surface overlays keep the artwork behind copy. */
+:root {
+  --chapter-image: url('/images/blue-metal-texture.webp');
+  --page-base: #eae3e1;
+  --chapter-fade: #f2eae8f5;
+  --chapter-edge: #f2eae8b8;
+  --chapter-line: #967d8d52;
+}
+
+[data-theme="dark"] {
+  --page-base: #10131f;
+  --chapter-fade: #111420f5;
+  --chapter-edge: #111420bd;
+  --chapter-line: #8372984f;
+  --depth-paper: #171927;
+  --depth-edge: #9a81b164;
+  --depth-glow: #ff496b1e;
+}
+
+html, [data-theme="dark"] { background:var(--page-base); }
+body { background:transparent; }
+
+.depth-backdrop {
+  background:
+    linear-gradient(117deg, var(--chapter-fade) 18%, var(--chapter-edge) 100%),
+    var(--chapter-image) center 58% / cover no-repeat;
+}
+
+.depth-atmosphere {
+  background:
+    radial-gradient(ellipse at 80% 36%, #b82d602d, transparent 49%),
+    radial-gradient(ellipse at 21% 66%, #58668b4d, transparent 49%);
+}
+
+.depth-grid { background-size:94px 94px; }
+.depth-dust { opacity:.55; }
+
+[data-theme] .new-hero.cinema-hero {
+  --muted:#ddd6e3;
+  --line:#bfabc755;
+  background:
+    radial-gradient(ellipse at 84% 30%, #8e274755, transparent 60%),
+    linear-gradient(104deg, #0c0e17 4%, #191a2bf5 52%, #28203658 100%);
+}
+
+.cinema-hero.section-art::before {
+  background:url('/images/ruby-glass-hero.webp') right center / cover no-repeat;
+  filter:none;
+  opacity:.91;
+  mask-image:linear-gradient(108deg, transparent 32%, #0006 52%, black 77%);
+}
+
+.cinema-hero::after {
+  background:linear-gradient(0deg,#10111b 0%,transparent 36%),
+    linear-gradient(94deg,#0e101a66 18%,transparent 70%);
+}
+
+.cinema-hero .hero-role { border-color:#f4768c; }
+.cinema-hero .hero-location svg { color:#fa97ab; }
+
+.new-hero.cinema-hero .hero-name .cinema-title-line:last-child {
+  background-image:linear-gradient(107deg,#f9f3f1,#edc1cb 58%,#e48aa5);
+}
+
+.cinema-portrait-aura {
+  border-color:#d6a6bd85;
+  box-shadow:inset 0 2px 0 #ef7e9d;
+  background:linear-gradient(137deg,#89677d92,#26283862 51%,#39203d7a);
+}
+
+.cinema-hero .hero-contact-social, .cinema-hero .secondary { background:#292333e8; }
+.cinema-hero .primary, .cinema-hero .hero-contact-email { background:#edc0d0; color:#251424; border-color:#edc0d0; }
+.cinema-hero .primary:hover, .cinema-hero .hero-contact-email:hover { background:#f5d4de; }
+
+.cinema-interlude.technical-scene { background:#151727; }
+.cinema-screen-art { filter:saturate(.92); }
+.cinema-screen::after {
+  background:
+    linear-gradient(90deg,#111522fa 1%,#15182be0 29%,#1a172840 67%,transparent 93%),
+    linear-gradient(0deg,#181524dc,transparent 27%,transparent 88%,#1517273d);
+}
+.cinema-screen-copy h2 em { color:#f2bacb; }
+.cinema-screen-copy > p:last-child { color:#f0dee9; }
+.cinema-screen-track { background:#ecc2d269; }
+.cinema-screen-track span { background:#f4768c; }
+
+#work .cinema-heading {
+  --work-joint:#e9adc234;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--work-joint) calc(25% - 1px) 25%),
+    linear-gradient(108deg,#3d223c,#662d4b 74%,#442641);
+  border-color:#a86e90;
+}
+.work-heading-inner .eyebrow { color:#f2cbdb; }
+.work-heading-inner > p { color:#f4e1eb; }
+
+#work .work-content {
+  background:linear-gradient(100deg,var(--chapter-fade),var(--chapter-edge)),
+    var(--chapter-image) center 28% / cover no-repeat;
+}
+
+#about.section-art, #contact.section-art {
+  background-color:var(--page-base);
+  background-image:linear-gradient(95deg,var(--chapter-fade) 32%,var(--chapter-edge)),var(--chapter-image);
+  background-size:cover;
+}
+.depth-ready :is(#about,#contact).section-art { background-image:none; }
+html :is(#about,#contact).section-art::before {
+  background-image:var(--chapter-image);
+  background-size:cover;
+  filter:saturate(.75);
+  opacity:.2;
+}
+html #about.section-art::before { background-position:right 30%; }
+html #contact.section-art::before { background-position:right 77%; }
+[data-theme="dark"] :is(#about,#contact).section-art::before { opacity:.43; }
+html:not(.depth-ready) :is(#about,#contact).section-art::before { opacity:0; }
+
+#experience, #skills, #design {
+  background:
+    linear-gradient(103deg,var(--chapter-fade) 24%,var(--chapter-edge)),
+    var(--chapter-image) center / cover no-repeat;
+  border-color:var(--chapter-line);
+}
+#experience { background-position:center 26%; }
+#skills { background-position:center 74%; }
+#design { background-position:center 45%; }
+
+@media (max-width:700px) {
+  .cinema-hero.section-art::before {
+    background-position:70% center;
+    mask-image:radial-gradient(ellipse at 83% 62%,#000c,transparent 68%);
+  }
+  .cinema-screen::after {
+    background:linear-gradient(90deg,#111522f0,#15182bba 57%,#17172a3b),
+      linear-gradient(0deg,#181524a6,transparent 46%);
+  }
+}
