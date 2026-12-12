@@ -88,9 +88,11 @@ body {
 
 /* Technical patterns echo the glass seams and machined surfaces in the hero. */
 :root {
-  --work-grid: #294e831e;
+  --section-grid-ink: #294e831e;
+  --section-square-grid:
+    linear-gradient(var(--section-grid-ink) 1px, transparent 1px) 0 0 / 72px 72px,
+    linear-gradient(90deg, var(--section-grid-ink) 1px, transparent 1px) 0 0 / 72px 72px;
   --work-edge: #dce7f6;
-  --design-grid: #254c7b26;
   --work-surface: #f7f9fb;
   --section-accent: #315793;
   --section-rule: #bac8da;
@@ -102,9 +104,8 @@ body {
 }
 
 [data-theme="dark"] {
-  --work-grid: #95bfff22;
+  --section-grid-ink: #95bfff22;
   --work-edge: #182b46;
-  --design-grid: #8ab3fa25;
   --work-surface: #141a23;
   --section-accent: #a8c5f1;
   --section-rule: #475a73;
@@ -130,8 +131,7 @@ body {
   max-width: none;
   padding-inline: max(5%, calc((100% - 1296px) / 2));
   background:
-    linear-gradient(var(--work-grid) 1px, transparent 1px) 0 0 / 72px 72px,
-    linear-gradient(90deg, var(--work-grid) 1px, transparent 1px) 0 0 / 72px 72px,
+    var(--section-square-grid),
     linear-gradient(120deg, var(--work-edge), var(--work-surface) 620px);
 }
 
@@ -182,10 +182,7 @@ main > :is(#experience, #design) {
 }
 
 #design {
-  background:
-    linear-gradient(90deg, var(--design-surface), transparent 85%),
-    repeating-linear-gradient(90deg, var(--design-grid) 0 1px, transparent 1px 110px),
-    var(--design-surface);
+  background: var(--section-square-grid), var(--design-surface);
   border-block-start: 1px solid var(--line);
 }
 
