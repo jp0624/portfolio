@@ -4,26 +4,31 @@
   --page-base: #e5ebf3;
   --chapter-fade: #edf2f9f5;
   --chapter-edge: #e7eefab8;
-  --chapter-line: #788ea952;
+  --body-glow: #bbcceb;
+  --body-grid: #30497420;
+  --about-art-tint: #e7eef4dc;
 }
 
 [data-theme="dark"] {
   --page-base: #0e1423;
   --chapter-fade: #101827f5;
   --chapter-edge: #101827bd;
-  --chapter-line: #708ab54f;
+  --body-glow: #1d3461;
+  --body-grid: #8eb6ff23;
+  --about-art-tint: #101c34ab;
   --depth-paper: #141f34;
   --depth-edge: #789ee064;
   --depth-glow: #416dff25;
 }
 
-html, [data-theme="dark"] { background:var(--page-base); }
-body { background:transparent; }
+html, [data-theme="dark"] { background: var(--page-base); }
 
-.depth-backdrop {
+body {
   background:
-    linear-gradient(117deg, var(--chapter-fade) 18%, var(--chapter-edge) 100%),
-    var(--chapter-image) center 58% / cover no-repeat;
+    radial-gradient(circle, var(--body-grid) .8px, transparent 1px) 0 0 / 12px 12px,
+    radial-gradient(ellipse at 78% 20%, var(--body-glow), transparent 65%),
+    var(--page-base);
+  background-attachment: fixed;
 }
 
 .depth-atmosphere {
@@ -45,6 +50,7 @@ body { background:transparent; }
 
 .cinema-hero.section-art::before {
   background:url('/images/cobalt-glass-hero.webp') right center / cover no-repeat;
+  scale: -1 1;
   filter:none;
   opacity:.91;
   mask-image:linear-gradient(108deg, transparent 32%, #0006 52%, black 77%);
@@ -52,7 +58,7 @@ body { background:transparent; }
 
 .cinema-hero::after {
   background:linear-gradient(0deg,#0d1423 0%,transparent 36%),
-    linear-gradient(94deg,#0c142566 18%,transparent 70%);
+    linear-gradient(94deg,#0c1425bd 7%,#0c142584 38%,transparent 75%);
 }
 
 .cinema-hero .hero-role { border-color:#5484ff; }
@@ -84,47 +90,63 @@ body { background:transparent; }
 .cinema-screen-track { background:#a6c9ff69; }
 .cinema-screen-track span { background:#5484ff; }
 
-/* Flat surfaces give the project imagery and branding room to stand on their own. */
+/* Technical patterns echo the glass seams and machined surfaces in the hero. */
 :root {
-  --work-banner: #dbe4f2;
+  --work-grid: #294e831e;
+  --work-edge: #dce7f6;
+  --design-grid: #254c7b26;
   --work-surface: #f7f9fb;
   --section-accent: #315793;
   --section-rule: #bac8da;
   --career-surface: #f2f1ef;
-  --toolkit-surface: #e9eff7;
-  --design-surface: #faf9f6;
-  --archive-surface: #eee9df;
-  --archive-rule: #c4b7a2;
-  --archive-caption: #62594c;
+  --design-surface: #e0e9f1;
+  --archive-surface: #f4f7fc;
+  --archive-rule: #5a79a6;
+  --archive-caption: #465570;
 }
 
 [data-theme="dark"] {
-  --work-banner: #202d43;
+  --work-grid: #95bfff22;
+  --work-edge: #182b46;
+  --design-grid: #8ab3fa25;
   --work-surface: #141a23;
   --section-accent: #a8c5f1;
   --section-rule: #475a73;
   --career-surface: #1b1c20;
-  --toolkit-surface: #1a2636;
-  --design-surface: #16191d;
-  --archive-surface: #25231f;
-  --archive-rule: #655745;
-  --archive-caption: #c1b6a6;
+  --design-surface: #172941;
+  --archive-surface: #0d1728;
+  --archive-rule: #688fce;
+  --archive-caption: #b9cbe4;
 }
 
 #work { background-color: var(--work-surface); }
 
 #work .cinema-heading {
-  background-color: var(--work-banner);
-  border-block: 1px solid var(--section-rule);
+  background:
+    linear-gradient(90deg, #101b34 15%, #142447e8 54%, transparent),
+    repeating-linear-gradient(118deg, #a4c4ff21 0 1px, transparent 1px 45px),
+    linear-gradient(110deg, #101b34, #1c3d88 70%, #2856ae);
+  color: #f4f8ff;
+  border-block: 1px solid #668cd8;
+}
+
+#work .work-content {
+  max-width: none;
+  padding-inline: max(5%, calc((100% - 1296px) / 2));
+  background:
+    linear-gradient(var(--work-grid) 1px, transparent 1px) 0 0 / 72px 72px,
+    linear-gradient(90deg, var(--work-grid) 1px, transparent 1px) 0 0 / 72px 72px,
+    linear-gradient(120deg, var(--work-edge), var(--work-surface) 620px);
 }
 
 .work-heading-inner > p {
-  color: var(--green);
-  border-inline-start: 2px solid var(--section-accent);
+  color: #e2ecff;
+  border-inline-start: 2px solid #87abff;
   padding-inline-start: 1rem;
 }
 
-.work-heading-inner .eyebrow,
+.work-heading-inner .eyebrow { color: #b5d1ff; }
+
 #experience > div:first-child .eyebrow,
 #skills .eyebrow { color: var(--section-accent); }
 
@@ -156,7 +178,7 @@ main > :is(#experience, #design) {
 
 #experience { background-color: var(--career-surface); }
 
-#skills.skills-section { background: var(--toolkit-surface); }
+#skills.skills-section { background: transparent; }
 
 #skills .toolkit-card {
   background-color: var(--work-surface);
@@ -164,7 +186,10 @@ main > :is(#experience, #design) {
 }
 
 #design {
-  background-color: var(--design-surface);
+  background:
+    linear-gradient(90deg, var(--design-surface), transparent 85%),
+    repeating-linear-gradient(90deg, var(--design-grid) 0 1px, transparent 1px 110px),
+    var(--design-surface);
   border-block-start: 1px solid var(--line);
 }
 
@@ -173,9 +198,10 @@ main > :is(#experience, #design) {
   padding-block-end: 1.25rem;
 }
 
-#design .archive-gallery {
-  background-color: var(--archive-surface);
-  border-block-start: 2px solid var(--archive-rule);
+#archive.archive-gallery {
+  background: linear-gradient(130deg, var(--work-edge), var(--archive-surface) 26rem);
+  border: 1px solid var(--section-rule);
+  border-block-start: 3px solid var(--archive-rule);
   padding: clamp(1rem, 3vw, 2.75rem);
 }
 
@@ -183,22 +209,33 @@ main > :is(#experience, #design) {
   color: var(--archive-caption);
 }
 
-#about.section-art, #contact.section-art {
+#about.section-art { background: var(--page-base); }
+
+#about.section-art::before {
+  inset: 0;
+  height: 100%;
+  background:
+    linear-gradient(var(--about-art-tint), var(--about-art-tint)),
+    var(--chapter-image) right center / auto 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent 0%, #000 60%);
+  transform: none;
+}
+
+#contact.section-art {
   background-color:var(--page-base);
   background-image:linear-gradient(95deg,var(--chapter-fade) 32%,var(--chapter-edge)),var(--chapter-image);
   background-size:cover;
 }
-.depth-ready :is(#about,#contact).section-art { background-image:none; }
-html :is(#about,#contact).section-art::before {
+.depth-ready #contact.section-art { background-image:none; }
+html #contact.section-art::before {
   background-image:var(--chapter-image);
   background-size:cover;
   filter:saturate(.75);
   opacity:.2;
 }
-html #about.section-art::before { background-position:right 30%; }
 html #contact.section-art::before { background-position:right 77%; }
-[data-theme="dark"] :is(#about,#contact).section-art::before { opacity:.43; }
-html:not(.depth-ready) :is(#about,#contact).section-art::before { opacity:0; }
+[data-theme="dark"] #contact.section-art::before { opacity:.43; }
+html:not(.depth-ready) #contact.section-art::before { opacity:0; }
 
 @media (max-width:700px) {
   .cinema-hero.section-art::before {

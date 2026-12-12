@@ -235,7 +235,7 @@ main > #work.work {
     scale: calc(1 + var(--hero-exit) * .13);
   }
   .depth-ready .cinema-screen-art {
-    transform: translate3d(calc(var(--camera-x, 0px) * .55), calc((var(--scene-travel, .45) - .45) * -160px), 0)
+    transform: translateY(calc((var(--scene-travel, .45) - .45) * -160px))
       scale(calc(1.03 + var(--scene-travel, .45) * .32));
   }
   .depth-ready .cinema-screen-copy {

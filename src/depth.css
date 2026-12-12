@@ -43,18 +43,15 @@ main, footer { position: relative; z-index: 1; }
 .depth-ready .depth-field { display: block; }
 .depth-ready .new-hero.section-art { background-color: transparent; }
 .depth-ready .new-hero.section-art::before,
-.depth-ready .about.section-art::before,
 .depth-ready .contact.section-art::before {
   transform: translate3d(calc(var(--camera-x, 0px) * .75), clamp(-54px, var(--parallax-y, 0px), 54px), 0);
 }
 
-.depth-ready :is(.about, .contact).section-art::before { inset: -66px -22px; }
-.depth-ready :is(.about, .contact).section-art { background-image: none; }
-.depth-ready .about.section-art::before { background-image: url('/images/about-digital-light.webp'); }
+.depth-ready .contact.section-art::before { inset: -66px -22px; }
+.depth-ready .contact.section-art { background-image: none; }
 .depth-ready .contact.section-art::before { background-image: url('/images/contact-digital-light.webp'); }
-[data-theme="dark"].depth-ready .about.section-art::before { background-image: url('/images/about-digital-dark.webp'); }
 [data-theme="dark"].depth-ready .contact.section-art::before { background-image: url('/images/contact-digital-dark.webp'); }
-.depth-ready :is(.about, .contact).section-art::before {
+.depth-ready .contact.section-art::before {
   opacity: .42;
   background-size: cover;
   background-position: center;
