@@ -1,4 +1,4 @@
-import {ArrowDown, ArrowUpRight, Github, Linkedin, Mail} from 'lucide-react';
+import {ArrowDown, ArrowUpRight, Github, MapPin, Linkedin, Mail} from 'lucide-react';
 import {Reveal} from './Motion';
 export const roles=[
  {company:'eVivids',role:'Senior Software Engineering Manager',dates:'Jan 2019 — Present',body:'Lead developers, architects and designers from technical discovery through POC, MVP and production. Own architecture, estimates, delivery planning and stakeholder communication.',stack:'React · Next.js · Angular · Vue · Django · AWS'},
@@ -17,11 +17,12 @@ export function Hero({onContact}: {onContact: () => void}) {
     <div className="hero-layout">
      <div className="cinema-copy">
       <p className="eyebrow hero-role">Software Engineering Manager / Technical Lead</p>
+      <p className="hero-location"><MapPin size={15} aria-hidden="true"/> Toronto, Canada</p>
       <h1 className="hero-name" id="hero-name" aria-label="John Parker.">
        <span className="cinema-title-line">John</span>{' '}
        <span className="cinema-title-line">Parker.</span>
       </h1>
-      <p className="hero-intro">I build web products and lead the engineering teams behind them. Over 20 years, I’ve worked across design, architecture, and delivery, from the first prototype through production.</p>
+      <p className="hero-intro">I build web products and lead the teams that ship them. For over 20 years, I’ve taken ideas from early prototypes to production, working across design, architecture, and engineering.</p>
       <div className="hero-actions">
        <a className="primary explore-all" href="#work">Explore all projects <ArrowUpRight size={17} aria-hidden="true"/></a>
        <a className="secondary" href="#experience">My experience <ArrowUpRight size={17} aria-hidden="true"/></a>
@@ -33,7 +34,6 @@ export function Hero({onContact}: {onContact: () => void}) {
       <img className="portrait-image w-full" src={`${import.meta.env.BASE_URL}images/john-outdoor-glasses.webp`}
        alt="John Parker wearing glasses and a charcoal suit outdoors — AI-assisted portrait based on his photograph"
        fetchPriority="high" width="900" height="1125"/>
-      <figcaption className="portrait-caption">Based in Toronto, Canada</figcaption>
      </figure>
     </div>
     <div className="hero-utility">

@@ -45,7 +45,7 @@ export function App(){
      <p className="eyebrow">01 / THE PROJECT INDEX</p>
      <h2 id="work-title">Selected work.</h2>
     </div>
-    <p>Production sites, developer tools, and interactive experiments. Browse by category or search by project and technology.</p>
+    <p>Live products, developer tools, and interactive experiments. Filter by category or search by project or technology.</p>
    </div>
   </header>
   <div className="section-inner work-content">

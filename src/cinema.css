@@ -1,28 +1,25 @@
-/* Limestone and graphite with cobalt accents. */
+/* Graphite for the introduction, limestone and blue glass for depth. */
 .new-hero.cinema-hero {
-  --studio-cobalt: #0020ce;
-  --stone-ink: #1a1c1d;
-  color: #f7f7f4;
-  --green: #f7f7f4;
-  --muted: #ddd7cd;
-  --line: #ddd0bb60;
+  color: #f8f5ef;
+  --green: #f8f5ef;
+  --muted: #d7d5d0;
+  --line: #e1d9cb4d;
   --depth-edge: #d8c9ae80;
-  background: transparent;
+  background: #18191c;
 }
 
 [data-theme] .new-hero.cinema-hero {
   background:
-    radial-gradient(ellipse at 88% 36%, #c1a98b82, transparent 62%),
-    linear-gradient(103deg, var(--stone-ink) 3%, #30302eee 41%, #77716a44 82%);
+    radial-gradient(ellipse at 90% 26%, #555c7566, transparent 62%),
+    linear-gradient(105deg, #151619 3%, #27282c 55%, #333947bb);
 }
 
-/* The stone image gets its own depth, between the wireframe and portrait. */
 .cinema-hero.section-art::before {
   inset: -4.5rem -2rem;
-  opacity: .91;
-  background: url('/images/engineering-sculpture.webp') right 70% / cover no-repeat;
-  filter: saturate(.74) contrast(1.07);
-  mask-image: linear-gradient(100deg, transparent 30%, #0004 49%, #000e 71%, black);
+  opacity: .72;
+  background: url('/images/editorial-systems.webp') right 66% / cover no-repeat;
+  filter: saturate(.74) brightness(.84);
+  mask-image: linear-gradient(108deg, transparent 34%, #0004 53%, #000d 77%, black);
 }
 
 .cinema-hero::after {
@@ -31,36 +28,47 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(0deg, #211e1bea, transparent 39%),
-    linear-gradient(94deg, #1a1c1d66, transparent 71%);
+  background: linear-gradient(0deg, #151619, transparent 42%),
+    linear-gradient(94deg, #17181baa 12%, transparent 75%);
 }
 
 .cinema-hero .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
   gap: clamp(2rem, 6vw, 6.5rem);
   align-items: center;
-  padding-block: clamp(3.5rem, 8vw, 8rem) clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(3.25rem, 6.3vw, 6.5rem) clamp(2.4rem, 4.3vw, 4.1rem);
 }
 
 .hero-role {
-  color: #e8d9bf;
-  margin-bottom: 1.6rem;
+  color: #eee7da;
+  margin: 0;
   padding-inline-start: .85rem;
-  border-inline-start: 2px solid #6384ff;
+  border-inline-start: 2px solid #819eff;
 }
 
+.hero-location {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: .65rem 0 clamp(1.45rem, 3vw, 2.6rem);
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.hero-location svg { color: #aebfff; }
+
 .new-hero.cinema-hero .hero-name {
-  font-size: clamp(4.25rem, 9.4vw, 9.2rem);
-  line-height: .88;
-  letter-spacing: -.074em;
+  font-size: clamp(4.2rem, 8.5vw, 8.25rem);
+  line-height: .93;
+  letter-spacing: -.076em;
 }
 
 .hero-intro {
-  max-width: 36rem;
-  margin: 1.7rem 0 0;
+  max-width: 33rem;
+  margin: 1.5rem 0 0;
   color: var(--muted);
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
   line-height: 1.6;
 }
 
@@ -89,13 +97,6 @@
   font-size: .8rem;
 }
 
-.cinema-hero .portrait-caption {
-  margin-top: .85rem;
-  font-size: .72rem;
-  color: #f4e8d3;
-  letter-spacing: .02em;
-}
-
 .new-hero.cinema-hero .hero-name .cinema-title-line {
   display: inline-block;
   transform: none;
@@ -121,9 +122,9 @@
   position: absolute;
   inset: -22px -18px 9px 20px;
   z-index: -1;
-  border: 1px solid #e4d9c591;
-  box-shadow: inset 0 3px 0 var(--studio-cobalt);
-  background: linear-gradient(145deg, #e7dcc499, #70695e64 48%, #302e2a90);
+  border: 1px solid #d7cebe94;
+  box-shadow: inset 0 2px 0 #819eff;
+  background: linear-gradient(145deg, #e0d6c2a0, #85847f60 50%, #25263190);
 }
 .cinema-hero .hero-contact-social, .cinema-hero .secondary { background: #282725e8; color: #f7f4ee; }
 .cinema-scroll {
@@ -198,20 +199,12 @@ main > #work.work {
 }
 
 #work .cinema-heading {
-  --work-joint: #82766029;
+  --work-joint: #bdcdff20;
   background:
     repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--work-joint) calc(25% - 1px) 25%),
-    linear-gradient(110deg, #e6ddcd, #f0eae0 72%);
-  border-block: 1px solid var(--work-joint);
-  color: #252525;
-}
-
-[data-theme="dark"] #work .cinema-heading {
-  --work-joint: #d2c1a52b;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--work-joint) calc(25% - 1px) 25%),
-    linear-gradient(110deg, #39342d, #222321 72%);
-  color: #eee2d0;
+    linear-gradient(110deg, #112459, #243d8a 72%, #192d6e);
+  border-block: 1px solid #879fea66;
+  color: #f8f7f4;
 }
 
 .work-heading-inner {
@@ -230,12 +223,13 @@ main > #work.work {
   margin: .55rem 0 0;
 }
 
-.work-heading-inner .eyebrow { color: inherit; }
+.work-heading-inner .eyebrow { color: #c8d6ff; }
 .work-heading-inner > p {
   max-width: 29rem;
   margin: 0 0 .25rem;
   font-size: clamp(.95rem, 1.4vw, 1.1rem);
   line-height: 1.6;
+  color: #e1e8ff;
 }
 
 .work-content { padding-top: clamp(1.75rem, 3vw, 3rem); }
