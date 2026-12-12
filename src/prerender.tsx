@@ -15,7 +15,7 @@ export function renderInspectorIdentity() {
 
 export function renderBrandStudies() {
   return brandStudies.map(study => ({
-    id: study.id, name: study.name, image: study.image, description: study.idea,
+    id: study.id, name: study.name, image: study.image, description: study.description,
     body: renderToString(<BrandStudyPage study={study}/>),
   }));
 }
