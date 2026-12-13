@@ -209,6 +209,40 @@
     "alternateLive": ""
   },
   {
+    "id": "dayt",
+    "title": "Dayt · Ontario Date Planner",
+    "category": "Product apps",
+    "description": "Plan a date or a weekend away in Ontario. Pick restaurants, concerts and places to stay along the route, or spin the wheel for a surprise itinerary.",
+    "skills": [
+      "React",
+      "JavaScript",
+      "Vite",
+      "Leaflet",
+      "Firebase",
+      "Cloud Firestore",
+      "Resend"
+    ],
+    "image": "screenshots/dayt.webp",
+    "live": "https://dayt.ca/",
+    "languages": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Python"
+    ],
+    "status": "Application",
+    "repo": "",
+    "sourceFiles": 36,
+    "reviewedAt": "2026-12-13",
+    "evidence": [
+      "https://dayt.ca/"
+    ],
+    "imageNote": "Dayt homepage · Ontario date planner",
+    "featured": true,
+    "liveNote": "Private source repository.",
+    "alternateLive": ""
+  },
+  {
     "id": "realestate",
     "title": "Realty Property Search",
     "category": "Product apps",
