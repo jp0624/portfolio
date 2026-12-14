@@ -11,7 +11,8 @@ test('showcases require a live link and a real screenshot',()=>{
  assert.equal(hasLiveSnapshot({live:'',image:'shot.jpg',imageNote:'Live website snapshot'}),false);
  assert.equal(hasLiveSnapshot({live:'https://example.com',image:'cover.svg',imageNote:'Technical project cover'}),false);
  assert.equal(hasLiveSnapshot({live:'https://example.com',image:'',imageNote:'Live website snapshot'}),false);
- assert.equal(projects.filter(hasLiveSnapshot).length,30);
+ assert.equal(projects.filter(hasLiveSnapshot).length,31);
+ assert.ok(hasLiveSnapshot(projects.find(project => project.id === 'dayt')));
  const devHelpers = projects.find(project => project.id === 'js-helpers');
  assert.ok(hasLiveSnapshot(devHelpers));
  assert.equal(devHelpers.live, 'https://devhelpers.ca/');

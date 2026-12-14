@@ -237,7 +237,8 @@
     "evidence": [
       "https://dayt.ca/"
     ],
-    "imageNote": "Dayt homepage · Ontario date planner",
+    "imageNote": "Live website snapshot · Dayt homepage",
+    "presentation": "snapshot",
     "featured": true,
     "liveNote": "Private source repository.",
     "alternateLive": ""

@@ -164,7 +164,7 @@ section[id]{scroll-margin-top:12px}
 [data-theme=dark] .hero-contact-social{background:#202b3de6;border-color:#60718a;color:#f0f3f8}
 [data-theme=dark] .hero-contact-social:hover{background:#2a3a52;border-color:#b4c8ef}
 .hero-connect-links :is(a,button):focus-visible{outline:3px solid #5d8eff;outline-offset:4px}
-@media(max-width:560px){.hero-connect-links .hero-contact-email{flex-basis:100%;font-size:17px}.hero-contact-social{flex:1}.hero-connect{margin-top:26px}}
+
 @media(prefers-reduced-motion:reduce){.hero-connect-links :is(a,button){transition:none}.hero-connect-links :is(a,button):hover{transform:none}}
 
 .project-detail-figure{margin:1.25rem 0}
