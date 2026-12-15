@@ -212,7 +212,7 @@
     "id": "dayt",
     "title": "Dayt",
     "category": "Product apps",
-    "description": "Plan a date or a weekend away in Ontario. Pick restaurants, concerts and places to stay along the route, or spin the wheel for a surprise itinerary.",
+    "description": "Build an Ontario itinerary stop by stop or spin the wheel for a surprise. Move stops between days, map each route and estimate costs for meals, tickets and hotels.",
     "skills": [
       "React",
       "JavaScript",
@@ -222,7 +222,7 @@
       "Cloud Firestore",
       "Resend"
     ],
-    "image": "screenshots/dayt.webp",
+    "image": "screenshots/dayt-skyline.webp",
     "live": "https://dayt.ca/",
     "languages": [
       "JavaScript",
@@ -233,11 +233,11 @@
     "status": "Application",
     "repo": "",
     "sourceFiles": 36,
-    "reviewedAt": "2026-12-13",
+    "reviewedAt": "2026-12-15",
     "evidence": [
       "https://dayt.ca/"
     ],
-    "imageNote": "Live website snapshot · Dayt homepage",
+    "imageNote": "Live website snapshot · Dayt’s Toronto waterfront homepage",
     "presentation": "snapshot",
     "featured": true,
     "liveNote": "Private source repository.",
